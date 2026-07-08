@@ -31,7 +31,7 @@ meu-projeto/
 ├── HISTORY.md                        ← Entregas concluídas
 ├── .agents/
 │   ├── rules/                        ← Regras de comportamento
-│   ├── skills/                       ← 16 skills executáveis
+│   ├── skills/                       ← 18 skills executáveis
 │   └── templates/                    ← Docker (se escolhido)
 ├── .metadocs/
 │   ├── implementation_plan/          ← Planos ativos
@@ -59,7 +59,7 @@ Ideia → cria em .metadocs/implementation_plan/ → trabalha → /feat move par
                                                      atualiza HISTORY.md + ROADMAP.md
 ```
 
-## Skills disponíveis (16)
+## Skills disponíveis (18)
 
 | Comando | Descrição |
 |---|---|
@@ -79,13 +79,15 @@ Ideia → cria em .metadocs/implementation_plan/ → trabalha → /feat move par
 | `/create-skill` | Criar nova skill |
 | `/find` | Buscar skills no marketplace (skills.sh) |
 | `/web` | Pesquisa web |
+| `/og-generator` | Gera imagem og-share.png |
+| `/graphify` | Instala e mapeia o projeto em knowledge graph |
 
 Não precisa decorar — o agente sabe qual skill usar pela intenção do que você pede.
 
 ## Estrutura interna
 
 - `.agents/rules/`: regras de comportamento, código, Git, Docker e linguagens.
-- `.agents/skills/`: 16 skills com `tags` e `triggers` para discovery automático.
+- `.agents/skills/`: 18 skills com `tags` e `triggers` para discovery automático.
 - `.agents/templates/contexto/`: adapters por contexto (projeto/estudo).
 - `.agents/templates/.docker/`: Dockerfiles para 13 stacks.
 - `.agents/templates/skills/`: templates para criar novas skills.
