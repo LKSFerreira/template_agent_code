@@ -10,6 +10,8 @@ triggers: ["inicia o projeto", "setup inicial", "configura o ambiente", "init", 
 
 Padronizar um repositório novo ou recém-criado com regras, metadocs e README coerentes com a stack detectada.
 
+> Opcional: após a inicialização, a skill `graphify` pode ser acionada (junto ou na sequência) para instalar e registrar o knowledge graph local em todas as harnesses e gerar o grafo inicial.
+
 # Workflow
 
 ## 1. Identificar stack
@@ -52,6 +54,13 @@ Informe:
 - arquivos criados ou preservados;
 - próximos passos recomendados;
 - se o projeto parece pronto para Docker ou precisa de configuração manual.
+
+## 5. Mapeamento opcional (graphify)
+
+Etapa **opcional**, acionável junto com `init` ou na sequência:
+
+- Ofereça ao usuário executar a skill `graphify` para instalar o CLI e registrar o knowledge graph em todas as harnesses (`claude`, `codex`, `kilo`, `copilot`, `antigravity`) no modo project-scoped, além de gerar o grafo inicial.
+- Não execute a instalação sem que o usuário confirme.
 
 # Restrições
 
