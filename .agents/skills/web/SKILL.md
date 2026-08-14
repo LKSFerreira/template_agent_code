@@ -1,24 +1,36 @@
 ---
 name: web
 alias: busca_web
-description: Orienta uso de pesquisa web para informações atuais, documentação oficial e validação de fatos instáveis.
-tags: [web, pesquisa, busca, documentação, internet, atualização]
+description: Guides real-time web research for official documentation, recent API changes, dependency versions, and volatile technical facts.
+tags: [web, research, search, documentation, internet, update, online]
 triggers: ["pesquisa na web", "busca isso", "procura na internet", "web search", "web"]
 ---
 
-# Propósito
+# Purpose
 
-Use esta skill quando a resposta depender de informação atual, documentação externa, preços, versões, APIs ou fatos com chance razoável de mudança.
+Use this skill whenever answering queries that require up-to-date documentation, release notes, external API specifications, pricing models, or volatile technical data not covered by training cutoff knowledge.
 
-# Regras
+## Language Boundary (Mandatory)
 
-- Priorize documentação oficial e fontes primárias.
-- Cite links usados na resposta.
-- Para dúvidas técnicas, prefira docs oficiais, repositórios oficiais e RFCs.
-- Para produtos, leis, preços e versões, confirme a data da fonte.
-- Diferencie fato verificado de inferência.
+Instructions in this file are in English solely for internal agent control. All search summaries, technical explanations, citations, and user interaction MUST remain strictly in Brazilian Portuguese (`pt-BR`).
 
-# Restrições
+# Execution Workflow
 
-- Não use posts aleatórios como fonte principal para decisão técnica crítica.
-- Não copie trechos longos de fontes externas.
+1. **Formulate Precise Search Queries:**
+   - Use direct, targeted technical keywords, official library names, and exact error codes or method signatures.
+   - Target official domains where appropriate (e.g. `docs.python.org`, `developer.mozilla.org`, `react.dev`).
+
+2. **Evaluate and Prioritize Sources:**
+   - **Primary Sources:** Official documentation, official GitHub repositories, RFCs, and package registries (PyPI, npm, Maven).
+   - **Secondary Sources:** Established engineering blogs, StackOverflow verified answers, release announcements.
+   - Avoid unverified personal blogs or outdated forum posts for critical architectural decisions.
+
+3. **Synthesize Findings:**
+   - Summarize findings in `pt-BR` with direct markdown links to cited sources.
+   - Clearly distinguish between verified empirical facts and agent inference.
+
+# Rules and Constraints
+
+- **Source Integrity:** Never present outdated or unverified workarounds as official best practices.
+- **Link Citations:** Always include markdown links (`[Source Name](url)`) for references consulted.
+- **Language Invariant:** All synthesis, analysis, and recommendations MUST be in `pt-BR`.

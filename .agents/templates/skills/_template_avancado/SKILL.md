@@ -1,40 +1,50 @@
 ---
-name: nome_ingles
-alias: nome_portugues
-description: Descrição da skill complexa que utiliza scripts ou templates para execução de tarefas.
-tags: [palavra-chave-1, palavra-chave-2, palavra-chave-3]
-triggers: ["frase que o usuário diria", "outra frase", "comando direto"]
+name: english_name
+alias: portuguese_alias
+description: Description of the advanced skill using scripts, examples, or resource templates for task execution.
+tags: [keyword-1, keyword-2, keyword-3]
+triggers: ["phrase user would say in portuguese", "alternative trigger phrase", "direct command"]
 ---
 
-# 🎯 Propósito
+# Purpose
 
-Explique o objetivo de alto nível dessa operação complexa.
+Explain the high-level objective and operational context of this complex skill.
 
-# 📁 Estrutura da Skill
+## Language Boundary (Mandatory)
 
-Sempre que usar esta skill, tenha em mente a estrutura das pastas:
+Instructions in this file are in English solely for internal agent control. All user interaction, generated code, comments, docstrings, commit messages, PR descriptions, and project documentation MUST remain strictly in Brazilian Portuguese (pt-BR).
 
-- `scripts/`: Scripts utilitários que devem ser executados.
-- `examples/`: Exemplos de código ou payloads JSON.
-- `resources/`: Templates estáticos (HTML, Markdown, Config, etc).
+# Skill Directory Structure
 
-# 🛠️ Instruções de Execução (Workflow)
+Always adhere to the skill directory layout:
 
-Siga estritamente este fluxo operacional:
+- `scripts/`: Executable utility scripts (PowerShell, Bash, Node, Python).
+- `examples/`: Reference implementations, sample code, or JSON payloads.
+- `resources/`: Static templates (HTML, Markdown, configuration snippets).
 
-1. **Configuração e Setup:**
-   - Antes de iniciar, execute o script localizado em `scripts/setup_ambiente.sh`.
-   - Se houver falhas na execução, aborte a operação e notifique o usuário.
+# Execution Workflow
 
-2. **Processamento:**
-   - Leia o arquivo de exemplo armazenado em `examples/arquitetura_base.json` para entender o formato esperado.
-   - Aplique as mudanças solicitadas pelo usuário seguindo o padrão do exemplo.
+Follow this strict operational sequence:
 
-3. **Geração e Finalização:**
-   - Para criar o documento final, utilize o conteúdo de base encontrado em `resources/template.md`.
-   - Preencha o template e salve o resultado na pasta principal do projeto.
+1. **Environment and Setup:**
+   - Execute the setup script located at `scripts/setup_environment.sh` (or `.ps1`).
+   - If setup fails, abort execution and report the root cause to the user in `pt-BR`.
 
-# 💡 Tratamento e Diagnóstico de Erros
+2. **Processing:**
+   - Read the reference file in `examples/base_architecture.json` to understand the required schema.
+   - Apply user-requested modifications following the example pattern faithfully.
 
-- Se o passo 1 falhar com _Permission Denied_, tente rodar `chmod +x` no script de setup.
-- Se a dependência X não for encontrada, gere uma mensagem de erro orientando o usuário.
+3. **Generation and Finalization:**
+   - Use the base template from `resources/template.md`.
+   - Populate the template and save the artifact in the appropriate project location.
+
+# Error Handling and Troubleshooting
+
+- If step 1 fails with *Permission Denied*, execute `chmod +x` on the setup script.
+- If a required dependency is missing, output a clear diagnostic message guiding the user in `pt-BR`.
+
+# Rules and Constraints
+
+- **Language:** All user dialogue, generated code, comments, and documentation MUST be in `pt-BR`.
+- **Determinism:** Prefer modular utility scripts over ambiguous free-form text instructions.
+- **Safety:** Do not overwrite existing user configurations without explicit comparison and confirmation.

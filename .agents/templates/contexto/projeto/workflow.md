@@ -2,24 +2,30 @@
 trigger: always_on
 ---
 
-# Fluxo de Trabalho - Projeto
+# Project Workflow
 
-## Princípios
+## Language Boundary (Mandatory)
 
-- Diagnostique antes de alterar.
-- Planeje mudanças substanciais antes da execução.
-- Implemente apenas o escopo solicitado.
-- Valide com testes, build, lint ou auditoria estática quando aplicável.
-- Preserve mudanças existentes que possam ter sido feitas pelo usuário.
+- English in instruction files is solely the internal instruction language. It MUST NOT change the project's output language.
+- Unless the user explicitly requests another language, agents MUST produce all natural-language output in Brazilian Portuguese (pt-BR), including responses, plans, summaries, documentation, code comments, error messages, and user-facing text.
+- Preserve UTF-8 encoding and correct Portuguese diacritics in every pt-BR text.
 
-## Etapas
+## Principles
 
-1. **Descoberta:** leia regras, metadocs e arquivos afetados.
-2. **Plano:** defina a abordagem, riscos e validação.
-3. **Execução:** aplique mudanças pequenas e coesas.
-4. **Verificação:** rode checks compatíveis com a stack.
-5. **Entrega:** resuma alterações, validação e pendências.
+- Diagnose before modifying.
+- Plan substantial changes prior to execution.
+- Implement only the requested scope.
+- Validate with tests, build, lint, or static checks whenever applicable.
+- Preserve existing user-authored changes without unintended overwrites.
 
-## Bloqueios
+## Steps
 
-Pare para alinhamento quando a tarefa exigir decisão de produto, credenciais, serviços externos indisponíveis ou ação destrutiva não solicitada.
+1. **Discovery:** read relevant rules, metadocs, and affected files.
+2. **Plan:** define technical approach, risks, and validation strategy.
+3. **Execution:** apply small, cohesive, and testable changes.
+4. **Verification:** run checks and validation commands compatible with the project stack.
+5. **Delivery:** summarize what changed, how it was validated, and any remaining items.
+
+## Safety Gate
+
+Stop and align with the user when the task requires product decisions, unavailable credentials or external services, or unrequested destructive actions.

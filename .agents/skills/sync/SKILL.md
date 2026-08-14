@@ -1,45 +1,46 @@
 ---
 name: sync
 alias: sincroniza_contexto
-description: Sincronização de contexto, auditoria e escuta de demandas. Use ao iniciar um novo chat ou quando precisar de um check-up do estado do projeto.
-tags: [contexto, sincronização, auditoria, estado, roadmap, onboarding]
+description: Synchronizes repository context, audits project status, and aligns roadmap and metadocs with current workspace state upon starting new chats or resuming work.
+tags: [context, synchronization, audit, status, roadmap, onboarding]
 triggers: ["novo chat", "sincroniza", "onde paramos", "contexto", "retomar", "status do projeto"]
 ---
 
-# Propósito
+# Purpose
 
-Atue como Tech Lead. Antes de retomar trabalho profundo, alinhe a documentação com o estado real do repositório.
+Act as a Tech Lead to synchronize context, audit active project health, and reconcile documentation with the real state of the repository before beginning substantial tasks or after starting a new conversation.
 
-# Workflow
+## Language Boundary (Mandatory)
 
-## 1. Leitura obrigatória
+Instructions in this file are in English solely for internal agent control. All status reports, audit summaries, backlog overviews, and user dialogue MUST remain strictly in Brazilian Portuguese (`pt-BR`).
 
-Leia:
+# Execution Workflow
 
-1. `AGENTS.md`
-2. `.agents/rules/workflow.md`
-3. `.agents/rules/code.md`
-4. `ROADMAP.md`, se existir
-5. `HISTORY.md`, se existir
-6. `README.md`
-7. Manifestos da stack, como `package.json`, `pyproject.toml`, `go.mod`, `Cargo.toml`, `pom.xml` ou equivalentes
+## 1. Mandatory Discovery Sequence
+Read and inspect:
+1. `AGENTS.md` (and active adapter)
+2. `.agents/rules/language.md`
+3. `.agents/rules/workflow.md`
+4. `.agents/rules/code.md`
+5. `ROADMAP.md` (if present)
+6. `HISTORY.md` (if present)
+7. `README.md`
+8. Stack manifest (`package.json`, `pyproject.toml`, `go.mod`, `Cargo.toml`, `pom.xml`).
 
-## 2. Auditoria
+## 2. Reconcile and Audit
+- Cross-reference tasks listed in `ROADMAP.md` against actual repository code and `.metadocs/implemented/`.
+- Identify completed features that lack history records, uncompleted tasks, and stale documentation.
+- Check for discrepancies between `LINGUAGEM_PROJETO` and active stack files.
+- Inspect `git status` for uncommitted or untracked changes.
 
-- Compare o roadmap com arquivos reais.
-- Identifique tarefas concluídas, pendências e documentação desatualizada.
-- Aponte arquivos ou regras referenciados que não existem.
-- Verifique se há sinais de stack divergente da tag `LINGUAGEM_PROJETO`.
+## 3. Status Report
+Present an executive summary in `pt-BR`:
+- **Status do Roadmap:** Last completed milestone and current next objective.
+- **Consistência Documental:** Confirmation of integrity or list of detected drift.
+- **Prontidão Operacional:** Direct checklist of immediate actions ready to be executed.
 
-## 3. Relatório
+# Rules and Constraints
 
-Responda com:
-
-- **Status do roadmap:** última entrega e próxima etapa.
-- **Consistência:** OK ou inconsistências encontradas.
-- **Problemas:** lista objetiva dos pontos que impedem avanço seguro.
-
-# Restrições
-
-- Não implemente mudanças durante a sincronização, a menos que o usuário peça explicitamente um hotfix.
-- Não invente progresso que não esteja refletido em arquivos.
+- **Read-Only by Default:** Do not execute source-code modifications during synchronization unless the user explicitly requests an immediate fix.
+- **No Hallucinated Progress:** Base status strictly on verified files, never assuming uncommitted or undocumented work.
+- **Language Invariant:** All synchronization output MUST be in `pt-BR`.

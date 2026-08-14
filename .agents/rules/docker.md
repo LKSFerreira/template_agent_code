@@ -1,14 +1,14 @@
 ---
 trigger: model_decision
-description: Regras para uso de Docker Compose nos projetos gerados por este template.
+description: Rules for using Docker Compose in projects generated from this template.
 ---
 
-# Regras Docker
+# Docker Rules
 
-- Use `.docker/compose.yaml` como arquivo Compose padrão.
-- Use `bash dev.sh` para subir o ambiente quando o script existir.
-- Use `bash exec.sh <comando>` para executar comandos no serviço `app`.
-- Não instale dependências no host quando o projeto tiver ambiente Docker configurado.
-- Mantenha serviços padrão como `app` e `database`, salvo quando a stack exigir nomes mais específicos.
-- Não versione `.env`; mantenha `.env.example` como referência segura.
-- Templates Docker devem ficar em `.agents/templates/.docker/`.
+- Use `.docker/compose.yaml` as the default Compose file.
+- Use `bash dev.sh` to start the environment when that script exists.
+- Use `bash exec.sh <comando>` to run commands in the `app` service.
+- Do not install dependencies on the host when the project has a configured Docker environment.
+- Keep standard service names such as `app` and `database` unless the stack requires more specific names.
+- Do not version `.env`; keep `.env.example` as the safe reference.
+- Store Docker templates in `.agents/templates/.docker/`.

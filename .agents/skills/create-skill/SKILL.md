@@ -1,105 +1,99 @@
 ---
 name: create-skill
 alias: autoria_skill
-description: Cria ou melhora skills reutilizáveis em `.agents/skills/` com escopo claro e instruções acionáveis.
-tags: [skill, automação, template, meta, criação, agente, scaffold]
+description: Creates or refactors reusable skills in `.agents/skills/` with clear scope, strict guardrails, and actionable instructions.
+tags: [skill, automation, template, meta, creation, agent, scaffold]
 triggers: ["cria uma skill", "nova skill", "melhora a skill", "skill", "salva esse procedimento"]
 ---
 
-# Propósito
+# Purpose
 
-Use esta skill quando o usuário pedir para criar uma skill nova, salvar um procedimento reutilizável, melhorar instruções existentes ou publicar no ecossistema.
+Use this skill whenever requested to create a new skill, persist a reusable procedure, refine existing skill instructions, or standardize workflows in `.agents/skills/`.
 
-# Instruções de Execução
+## Language Boundary (Mandatory)
 
-## 1. Levantar requisitos
+Instructions in skill definition files are written in English for precise LLM instruction-following. However, all user interactions, explanations, reviews, code comments, and project deliverables MUST remain strictly in Brazilian Portuguese (`pt-BR`).
 
-Pergunte ao usuário:
+# Execution Workflow
 
-- Qual tarefa/domínio a skill cobre?
-- Quais casos de uso específicos ela deve tratar?
-- Precisa de scripts executáveis ou só instruções?
-- Existe material de referência para incluir?
+## 1. Gather Requirements
+Ask the user (in `pt-BR`):
+- What domain or specific task does this skill cover?
+- What scenarios or triggers should activate it?
+- Does it require executable utility scripts, templates (`resources/`), or examples?
+- Is there reference documentation to include?
 
-## 2. Criar a estrutura
+## 2. Scaffold Skill Directory
+Create the folder structure at `.agents/skills/<english_name>/`:
 
-Crie o diretório em `.agents/skills/<nome_ingles>/` com:
-
+```text
+skills/<english_name>/
+├── SKILL.md           ← Mandatory root instruction file
+├── resources/         ← Static templates (Markdown, HTML, configs) if needed
+├── scripts/           ← Deterministic utility scripts if needed
+└── examples/          ← Reference implementations and payloads if needed
 ```
-skills/<nome>/
-├── SKILL.md           ← Obrigatório
-├── resources/         ← Templates estáticos (se necessário)
-├── scripts/           ← Scripts utilitários (se necessário)
-└── examples/          ← Exemplos de uso (se necessário)
-```
 
-Use os templates de referência em `.agents/templates/skills/`:
-- `_template_simples/` → para skills instrucionais
-- `_template_avancado/` → para skills com scripts, resources e exemplos
+Reference templates:
+- `.agents/templates/skills/_template_simples/` → For instructional, rule-based skills.
+- `.agents/templates/skills/_template_avancado/` → For skills with scripts, templates, or multi-step execution pipelines.
 
-## 3. Escrever o SKILL.md
+## 3. Author `SKILL.md`
 
-O frontmatter é obrigatório e deve seguir o formato:
-
+### Frontmatter Schema (Mandatory)
 ```yaml
 ---
-name: nome_ingles
-alias: nome_portugues
-description: Frase clara sobre o que faz e quando o agente deve usar.
-tags: [palavra-chave-1, palavra-chave-2, palavra-chave-3]
+name: english_name
+alias: portugues_alias
+description: A concise sentence in English detailing what the skill does and exact triggers.
+tags: [keyword1, keyword2, keyword3]
 triggers: ["frase que o usuário diria", "outra frase", "comando"]
 ---
 ```
 
-### Regras do frontmatter:
+### Frontmatter Validation:
+- **`name`**: English identifier matching the directory name (`a-z`, `0-9`, `-`).
+- **`alias`**: Portuguese name for bilingual discovery.
+- **`description`**: English summary with clear activation conditions.
+- **`tags`**: 3 to 8 keywords (Portuguese and English).
+- **`triggers`**: Natural language phrases the user would speak in `pt-BR`.
 
-- **`name`**: somente o nome em inglês (igual ao diretório). Só aceita letras, números, hífens, underscores, pontos e espaços.
-- **`alias`**: nome em português para discovery bilíngue.
-- **`description`**: incluir gatilhos de uso — o agente decide se carrega a skill com base nessa linha.
-- **`tags`**: 3 a 8 palavras-chave para discovery semântica.
-- **`triggers`**: frases naturais que o usuário diria para acionar.
-
-### Estrutura do conteúdo:
-
+### Content Structure:
 ```markdown
-# Propósito
-(O que faz e quando usar)
+# Purpose
+(High-level goal and operational trigger conditions)
 
-# Pré-requisitos
-(O que precisa estar pronto antes)
+## Language Boundary (Mandatory)
+(Explicit clause mandating pt-BR for all user dialogue, generated code, comments, and outputs)
 
-# Instruções de Execução
-(Passos concretos e acionáveis)
+# Prerequisites
+(Dependencies, configurations, or environment state required before execution)
 
-# Regras e Restrições
-(Guardrails que não podem ser quebrados)
+# Execution Workflow
+(Numbered, actionable, deterministic step-by-step instructions)
+
+# Rules and Constraints
+(Strict guardrails, safety gates, and anti-patterns)
 ```
 
-## 4. Revisar com o usuário
+## 4. Review with User
+Present the draft to the user in `pt-BR` and verify:
+- Does this cover all intended use cases?
+- Are the instructions clear and guardrails sufficient?
+- Does any section require more or less granularity?
 
-Apresente o rascunho e pergunte:
+## 5. Finalize and Register
+- Ensure `SKILL.md` does not exceed 500 lines. Move large reference datasets or templates into `resources/`.
+- Update adapter skill tables (`CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `AGENTS.md`) when applicable.
 
-- Cobre seus casos de uso?
-- Falta algo ou algo está confuso?
-- Alguma seção precisa de mais ou menos detalhe?
+# Best Practices
 
-## 5. Finalizar
+- Make instructions **actionable and procedural**, not vague notes.
+- Use utility scripts (`scripts/`) for deterministic formatting or validations to conserve agent token context.
+- Keep instructions in **English** and all project-authored outputs/conversations in **pt-BR**.
 
-- Verifique que o `SKILL.md` não excede 500 linhas. Se exceder, mova conteúdo de referência para `resources/`.
-- Atualize a tabela de skills nos adapters (`CLAUDE.md`, `GEMINI.md`, `copilot-instructions.md`, `AGENTS.md`) se os adapters existirem no projeto.
+# Rules and Constraints
 
-# Boas Práticas
-
-- O `description` deve indicar claramente **quando** a skill é acionada — o agente decide baseado nessa linha.
-- A skill deve ensinar um **procedimento acionável**, não apenas registrar notas soltas.
-- Recursos, scripts e templates ficam **dentro da pasta da skill**.
-- Evite dependência de plataforma específica, salvo se essa for a finalidade da skill.
-- Para operações determinísticas (validação, formatação), prefira scripts utilitários em vez de instruções em texto — reduz overhead de tokens.
-- Escreva o conteúdo em **pt-BR**, nomes de diretório e campos do frontmatter em **inglês**.
-
-# Regras e Restrições
-
-- **Nome do diretório**: inglês, lowercase, sem espaços (use `-` se necessário).
-- **SKILL.md**: sempre na raiz do diretório da skill, nunca em subdiretório.
-- **Não criar skill vazia**: toda skill precisa no mínimo de Propósito + Instruções.
-- **Idioma do conteúdo**: pt-BR. Frontmatter em inglês.
+- **Directory Name:** Lowercase English, kebab-case (no spaces or special characters).
+- **File Placement:** `SKILL.md` must reside at the root of the skill folder.
+- **No Empty Skills:** A skill must contain at minimum Purpose, Language Boundary, and Execution Workflow.

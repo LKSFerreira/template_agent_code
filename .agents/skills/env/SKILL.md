@@ -1,25 +1,35 @@
 ---
 name: env
 alias: variaveis_ambiente
-description: Orienta criação e manutenção de variáveis de ambiente, secrets e arquivos `.env.example`.
-tags: [env, variáveis, secrets, configuração, dotenv, ambiente]
+description: Guides the creation, validation, and maintenance of environment variables, secrets management, and safe `.env.example` templates.
+tags: [env, variables, secrets, configuration, dotenv, environment, security]
 triggers: ["variável de ambiente", "configura env", "secrets", ".env", "env"]
 ---
 
-# Propósito
+# Purpose
 
-Use esta skill quando a tarefa envolver configuração, secrets, `.env`, `.env.example` ou credenciais.
+Use this skill whenever introducing, updating, auditing, or documenting environment variables, runtime configurations, API keys, or `.env.example` files.
 
-# Regras
+## Language Boundary (Mandatory)
 
-- Nunca exponha secrets reais em arquivos versionados.
-- Versione apenas exemplos seguros em `.env.example`.
-- Documente nome, finalidade e formato esperado das variáveis.
-- Prefira falhar cedo com mensagem clara quando uma variável obrigatória faltar.
-- Separe variáveis de cliente e servidor quando a stack tiver frontend.
+Instructions in this file are in English solely for internal agent control. All variable descriptions, user interaction, security warnings, and documentation MUST remain strictly in Brazilian Portuguese (`pt-BR`).
 
-# Validação
+# Execution Workflow
 
-- Busque por chaves hardcoded antes de finalizar.
-- Confirme que `.env` está ignorado pelo Git.
-- Rode o fluxo de inicialização ou build quando possível.
+1. **Audit Environment Requirements:**
+   - Map all required environment keys across backend, frontend, database, and third-party integrations.
+   - For frontend stacks (e.g., Vite, Next.js), strictly separate public client variables (`VITE_`, `NEXT_PUBLIC_`) from private server secrets.
+
+2. **Maintain `.env.example`:**
+   - Update `.env.example` with dummy/placeholder values and descriptive Portuguese comments explaining format and usage.
+   - Ensure required keys fail fast at startup with explicit error messages in `pt-BR` if missing.
+
+3. **Security Audit:**
+   - Verify that `.env`, `.env.local`, and other credential files are strictly listed in `.gitignore`.
+   - Scan source code to ensure no hardcoded secrets, tokens, or passwords were committed.
+
+# Rules and Constraints
+
+- **Never Commit Secrets:** NEVER commit real API keys, credentials, or production values into git.
+- **Fail Early:** Validate critical variables on bootstrap/initialization rather than allowing silent runtime crashes.
+- **Clear Documentation:** Every variable added to `.env.example` must have an accompanying explanation of its purpose in `pt-BR`.

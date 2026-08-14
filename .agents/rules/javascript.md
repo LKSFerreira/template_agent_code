@@ -1,19 +1,23 @@
 ﻿---
 trigger: model_decision
-description: Convenções JS/TS, estrutura de projeto, nomenclatura, testes e formatação com ESLint/Prettier.
+description: JS/TS conventions, project structure, naming, tests, and ESLint/Prettier formatting.
 ---
 
-# Regras para JavaScript/TypeScript:
+# JavaScript/TypeScript Rules
 
-## 1: Runtime e Versão
-- **Node.js**: 20.x LTS (ou superior).
-- **Package Manager**: npm (padrão), yarn ou pnpm (identifique lendo o arquivo de lock: `package-lock.json`, `yarn.lock` ou `pnpm-lock.yaml`).
-- **TypeScript**: Quando presente, assuma `strict: true` no `tsconfig.json`. Priorize tipagem estática e evite o uso de `any`.
+## Language Boundary
 
-## 2: Estrutura de Projeto
-A estrutura pode variar se for Frontend (React/Vue) ou Backend (Node/Express/Nest). Adapte-se ao contexto:
+English in this file is instruction-only. Unless the user explicitly requests another language, produce responses, documentation, code comments, error messages, and user-facing text in Brazilian Portuguese (pt-BR). Use pt-BR for domain-specific JS/TS names, subject to the global code rules.
 
-**Exemplo Frontend (React/Vite):**
+## 1: Runtime and Version
+- **Node.js**: 20.x LTS (or later).
+- **Package manager**: npm (default), yarn, or pnpm. Identify it by reading the lock file: `package-lock.json`, `yarn.lock`, or `pnpm-lock.yaml`.
+- **TypeScript**: When present, assume `strict: true` in `tsconfig.json`. Prioritize static typing and avoid `any`.
+
+## 2: Project Structure
+Project structure may differ between frontend (React/Vue) and backend (Node/Express/Nest) applications. Adapt to the project context.
+
+**Frontend example (React/Vite):**
 ```text
 src/
 ├── components/     # Componentes visuais
@@ -23,7 +27,7 @@ src/
 └── utils/          # Funções utilitárias
 ```
 
-**Exemplo Backend (Node.js):**
+**Backend example (Node.js):**
 ```text
 src/
 ├── controllers/    # Lida com requisições e respostas
@@ -33,42 +37,41 @@ src/
 └── utils/          # Funções utilitárias
 ```
 
-## 3: Convenções de Código
+## 3: Code Conventions
 
-### Nomenclatura (Sempre em pt-BR):
-- **Variáveis e Funções**: camelCase (`calcularTotal`, `usuarioAtual`).
-- **Componentes React**: PascalCase (`FormularioProduto`, `ListaCarrinho`).
-- **Constantes**: SCREAMING_SNAKE_CASE (`CHAVE_STORAGE`, `URL_API`).
-- **Tipos/Interfaces**: PascalCase **sem prefixos** (`Produto`, `UsuarioProps`). *Evite usar prefixos como `IUsuario` ou `TipoProduto`, use apenas o nome da entidade.*
+### Naming (always pt-BR)
+- **Variables and functions**: camelCase (`calcularTotal`, `usuarioAtual`).
+- **React components**: PascalCase (`FormularioProduto`, `ListaCarrinho`).
+- **Constants**: SCREAMING_SNAKE_CASE (`CHAVE_STORAGE`, `URL_API`).
+- **Types/interfaces**: PascalCase **without prefixes** (`Produto`, `UsuarioProps`). *Avoid prefixes such as `IUsuario` or `TipoProduto`; use the entity name only.*
 
-### Declaração e Assincronicidade:
-- **Variáveis**: Use `const` por padrão. Use `let` apenas se a variável precisar ser reatribuída. Nunca use `var`.
-- **Assincronicidade**: Priorize `async/await` com blocos `try/catch` em vez de encadeamento de `.then().catch()`.
-- **Funções**: 
-  - Preferir *arrow functions* para funções anônimas e callbacks.
-  - Usar *function declaration* (`function nomeDaFuncao() {}`) para funções nomeadas exportadas, aproveitando o hoisting.
+### Declarations and Asynchrony
+- **Variables**: Use `const` by default. Use `let` only when reassignment is required. Never use `var`.
+- **Asynchrony**: Prefer `async/await` with `try/catch` blocks over `.then().catch()` chains.
+- **Functions**:
+  - Prefer *arrow functions* for anonymous functions and callbacks.
+  - Use a *function declaration* (`function nomeDaFuncao() {}`) for named exported functions, taking advantage of hoisting.
 
-### Imports:
-- Use imports absolutos quando configurado no `tsconfig.json` ou Vite/Webpack.
-- Ordem de agrupamento: Bibliotecas externas → Componentes internos → Utils → Tipos.
+### Imports
+- Use absolute imports when configured in `tsconfig.json` or Vite/Webpack.
+- Group imports in this order: external libraries → internal components → utilities → types.
 
-## 4: Testes
-- **Framework**: Vitest (para projetos Vite) ou Jest.
-- **Nomenclatura**: `<arquivo>.test.ts` ou `<arquivo>.spec.ts`.
-- **Cobertura**: Foco em testar comportamento e regras de negócio (mínimo desejado de 70%).
+## 4: Tests
+- **Framework**: Vitest (for Vite projects) or Jest.
+- **Naming**: `<arquivo>.test.ts` or `<arquivo>.spec.ts`.
+- **Coverage**: Focus on behavior and business rules; the desired minimum is 70%.
 
-## 5: Formatação e Linting
-- **Prettier**: Respeite as regras do `.prettierrc` se existir no projeto.
-- **ESLint**: Siga as regras do `.eslintrc` ou `eslint.config.js`.
-- **Padrão Geral (se não houver config)**: Uso de ponto e vírgula (semicolons) obrigatório e aspas simples (`'`) para strings.
+## 5: Formatting and Linting
+- **Prettier**: Respect `.prettierrc` rules when the file exists in the project.
+- **ESLint**: Follow `.eslintrc` or `eslint.config.js` rules.
+- **General default (when no configuration exists):** Semicolons are required and strings use single quotes (`'`).
 
-## 6: Ambiente de Desenvolvimento
-- **Dev Container**: Docker Compose com Node.js Alpine.
-- **Variáveis de Ambiente**: `.env.development` para desenvolvimento (nunca commite arquivos `.env` reais).
-- **Hot Reload**: Habilitado via Vite/Webpack ou `tsx watch`/`nodemon` no backend.
+## 6: Development Environment
+- **Dev container**: Docker Compose with Node.js Alpine.
+- **Environment variables**: Use `.env.development` for development; never commit real `.env` files.
+- **Hot reload**: Enable it through Vite/Webpack or `tsx watch`/`nodemon` in the backend.
 
-## 7: Documentação
-- Use **JSDoc** (`/** ... */`) para documentar funções públicas, parâmetros e retornos.
-- Comentários em português explicando o *porquê* de lógicas complexas, não o *o quê*.
-- Mantenha o `README.md` atualizado com instruções de setup.
-
+## 7: Documentation
+- Use **JSDoc** (`/** ... */`) to document public functions, parameters, and return values.
+- Write comments in Portuguese to explain *why* complex logic exists, not *what* it does.
+- Keep `README.md` updated with setup instructions in pt-BR unless the user requests another language.

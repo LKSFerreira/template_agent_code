@@ -1,51 +1,56 @@
-# Repositório de Templates LKSFerreira
+# LKSFerreira Template Repository
 
-Este repositório contém o template multiagente usado para inicializar **projetos** e **estudos**.
+This repository contains the multi-agent template used to initialize **projects** and **studies**.
 
 > LINGUAGEM_PROJETO: template
 
-## Arquitetura Universal de Agentes
+## Universal Agent Architecture
 
-Este template gera projetos compatíveis com **qualquer agente de LLM**, independente da plataforma:
+This template generates projects compatible with **any LLM agent**, regardless of platform:
 
-| Arquivo | Plataforma alvo |
+| File | Target platform |
 |---|---|
-| `AGENTS.md` | GitHub Copilot CLI, OpenAI Codex, genérico |
+| `AGENTS.md` | GitHub Copilot CLI, OpenAI Codex, and generic agents |
 | `CLAUDE.md` | Claude Code (Anthropic) |
 | `GEMINI.md` | Gemini / Antigravity IDE |
 | `.github/copilot-instructions.md` | GitHub Copilot (editor) |
 
-Todos apontam para a mesma fonte de verdade: `.agents/`.
+All adapters point to the same source of truth: `.agents/`.
 
-## Fonte oficial
+## Mandatory Language Contract
 
-- Regras: `.agents/rules/`
+Read `.agents/rules/language.md` before acting. All internal control instructions are written in English, but **all natural-language output and project-authored content must remain Brazilian Portuguese (`pt-BR`)**. Never translate project content into English unless the user explicitly asks.
+
+## Source of Truth
+
+- Rules: `.agents/rules/`
 - Skills: `.agents/skills/`
 - Templates: `.agents/templates/`
-- Contextos: `.agents/templates/contexto/`
-- Metadocs: `.metadocs/`
+- Contexts: `.agents/templates/contexto/`
+- Meta-documentation: `.metadocs/`
 
-## Como utilizar
+## Usage
 
-Para inicializar um novo ambiente usando este template, execute:
+To initialize a new environment from this template, run:
 
 ```bash
 ./init.sh
 ```
 
-O script perguntará qual contexto aplicar e configurará:
-- `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` (adapters universais)
-- `.github/copilot-instructions.md` (adapter GitHub Copilot editor)
-- `README.md` e `.agents/rules/workflow.md` (contexto)
-- Estrutura Docker (opcional)
+The script asks which context to apply and configures:
 
-## Contextos
+- `AGENTS.md`, `CLAUDE.md`, and `GEMINI.md` (universal adapters)
+- `.github/copilot-instructions.md` (GitHub Copilot editor adapter)
+- `README.md` and `.agents/rules/workflow.md` (context)
+- Docker structure (optional)
 
-- Projeto: `.agents/templates/contexto/projeto/`
-- Estudo: `.agents/templates/contexto/estudo/`
+## Contexts
 
-Todas as outras regras, skills e templates são compartilhados entre os contextos.
+- Project: `.agents/templates/contexto/projeto/`
+- Study: `.agents/templates/contexto/estudo/`
 
-## Regra de versionamento
+All other rules, skills, and templates are shared between contexts.
 
-Commits, push e PRs só devem ser executados quando solicitados explicitamente pelo usuário.
+## Version Control Rule
+
+Run commits, pushes, and Pull Requests only when the user explicitly requests them.

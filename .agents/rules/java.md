@@ -1,18 +1,22 @@
 ﻿---
 trigger: model_decision
-description: Convenções Java, estrutura de projeto (puro e Spring Boot), comandos de compilação e execução.
+description: Java conventions, project structure (plain Java and Spring Boot), and build/run commands.
 ---
 
-# Regras para Java:
+# Java Rules
 
-## 1: Versão e Ambiente
-- **JDK**: 17+ (LTS) ou 21+ (LTS).
-- **Recursos Modernos**: Sempre que aplicável e melhorar a legibilidade, utilize recursos do Java moderno (ex: `Records`, `var` para variáveis locais, `Text Blocks` e `Switch Expressions`).
+## Language Boundary
 
-## 2: Purista vs Framework
+English in this file is instruction-only. Unless the user explicitly requests another language, produce responses, documentation, code comments, error messages, and user-facing text in Brazilian Portuguese (pt-BR). Use pt-BR for domain-specific Java names, subject to the global code rules.
 
-### 2.1: Estrutura para Java Puro:
-Ideal para estudar conceitos básicos, algoritmos, lambdas e streams.
+## 1: Version and Environment
+- **JDK**: 17+ (LTS) or 21+ (LTS).
+- **Modern features**: When applicable and beneficial to readability, use modern Java features (for example, `Records`, `var` for local variables, `Text Blocks`, and `Switch Expressions`).
+
+## 2: Plain Java vs. Framework
+
+### 2.1: Plain Java Structure
+Use this structure when studying basic concepts, algorithms, lambdas, and streams.
 
 ```text
 projeto/
@@ -22,7 +26,7 @@ projeto/
 └── README.md
 ```
 
-**Compilação e Execução:**
+**Build and Run:**
 ```bash
 # Compilar um arquivo
 javac -d out/ src/Main.java
@@ -36,8 +40,8 @@ javac -d out/ src/*.java
 
 ---
 
-### 2.2: Estrutura para Spring Boot:
-Ideal para estudar Spring Framework, APIs REST e injeção de dependência.
+### 2.2: Spring Boot Structure
+Use this structure when studying Spring Framework, REST APIs, and dependency injection.
 
 ```text
 projeto/
@@ -52,7 +56,7 @@ projeto/
 └── README.md
 ```
 
-**Compilação e Execução (Assuma Maven como padrão, a menos que veja um build.gradle):**
+**Build and Run (assume Maven by default unless a `build.gradle` exists):**
 ```bash
 # Baixar dependências e compilar
 mvn clean compile
@@ -66,39 +70,39 @@ mvn test
 # Gerar JAR executável
 mvn clean package
 ```
-> **Nota:** Projetos Spring Boot são criados via(https://start.spring.io). Se o projeto usar o wrapper do Maven, utilize `./mvnw` em vez de `mvn`.
+> **Note:** Spring Boot projects are created via (https://start.spring.io). If the project uses the Maven wrapper, use `./mvnw` instead of `mvn`.
 
 ---
 
-## 3: Convenções de Código
+## 3: Code Conventions
 
-### Nomenclatura (Sempre em pt-BR, conforme regra global):
+### Naming (always pt-BR, as required by the global rule):
 - **Classes/Records/Interfaces**: PascalCase (`GerenciadorProdutos`, `CarrinhoCompras`).
-- **Métodos e Variáveis**: camelCase (`calcularTotal`, `nomeCliente`).
-- **Constantes**: SCREAMING_SNAKE_CASE (`TAXA_IMPOSTO`, `URL_API`).
-- **Pacotes**: lowercase e sem caracteres especiais (`com.exemplo.servicos`).
+- **Methods and variables**: camelCase (`calcularTotal`, `nomeCliente`).
+- **Constants**: SCREAMING_SNAKE_CASE (`TAXA_IMPOSTO`, `URL_API`).
+- **Packages**: lowercase and without special characters (`com.exemplo.servicos`).
 
-### Boas Práticas:
-- Uma classe pública por arquivo.
-- Nome do arquivo = nome da classe.
-- Use modificadores de acesso explícitos (`private`, `public`, `protected`).
-- **Imutabilidade**: Priorize o uso de `final` para variáveis e atributos que não devem ser alterados.
+### Good Practices
+- Keep one public class per file.
+- The file name MUST equal the class name.
+- Use explicit access modifiers (`private`, `public`, `protected`).
+- **Immutability**: Prefer `final` for variables and attributes that must not change.
 
-## 4: Conceitos do Curso (Lambdas e Streams)
-- **Lambda Expressions**: Sintaxe `(parametros) -> expressao`. Usadas com interfaces funcionais (`Consumer`, `Predicate`, `Function`).
+## 4: Course Concepts (Lambdas and Streams)
+- **Lambda expressions**: Syntax `(parametros) -> expressao`. Use them with functional interfaces (`Consumer`, `Predicate`, `Function`).
 - **Stream API**: 
-  - Operações intermediárias: `filter()`, `map()`, `sorted()`.
-  - Operações terminais: `collect()`, `forEach()`, `reduce()`.
-  - Lembre-se: Streams são *lazy* (executam só quando necessário).
-- **Method References**: `Classe::metodo` ou `Classe::new`.
+  - Intermediate operations: `filter()`, `map()`, `sorted()`.
+  - Terminal operations: `collect()`, `forEach()`, `reduce()`.
+  - Remember that streams are *lazy*: they run only when needed.
+- **Method references**: `Classe::metodo` or `Classe::new`.
 
-## 5: Spring Framework (Boas Práticas)
-- **Injeção de Dependência**: **Evite** usar `@Autowired` em atributos (Field Injection). Priorize sempre a **Injeção via Construtor** (Constructor Injection), seja manualmente ou usando `@RequiredArgsConstructor` do Lombok.
-- **Componentes**: `@Component`, `@Service`, `@Repository`, `@RestController`.
-- **Configuração**: `application.properties` ou `application.yml`.
+## 5: Spring Framework (Good Practices)
+- **Dependency injection**: **Avoid** using `@Autowired` on fields (field injection). Always prefer **constructor injection**, either manually or through Lombok's `@RequiredArgsConstructor`.
+- **Components**: `@Component`, `@Service`, `@Repository`, `@RestController`.
+- **Configuration**: `application.properties` or `application.yml`.
 
-## 6: Ambiente Docker (DevContainer)
-Para rodar/estudar sem instalar o Java localmente:
+## 6: Docker Environment (DevContainer)
+Use this environment to run or study Java without installing it locally:
 
 ```yaml
 # compose.yaml
@@ -110,4 +114,3 @@ services:
     working_dir: /workspace
     command: sleep infinity
 ```
-

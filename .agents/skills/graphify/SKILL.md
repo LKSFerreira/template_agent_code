@@ -1,74 +1,67 @@
 ---
 name: graphify
 alias: mapear_grafo
-description: Instala e registra o graphify (knowledge graph local do projeto) em todas as harnesses e gera o grafo inicial. Use ao pedir para "mapear o projeto", "usar graphify", "instalar graphify" ou junto com a skill init.
-tags: [graphify, knowledge-graph, mapeamento, install, projeto, contexto]
+description: Installs and registers graphify (local project knowledge graph) across all harnesses and builds the initial visual and semantic code graph.
+tags: [graphify, knowledge-graph, mapping, install, project, context, ast]
 triggers: ["usa o graphify", "instala o graphify", "mapeia o projeto", "knowledge graph", "graphify", "gera o grafo", "mapear código"]
 ---
 
-# Propósito
+# Purpose
 
-Deixar o `graphify` disponível em **todos os projetos**, independente da harness/LLM em uso. O graphify mapeia código, docs, PDFs, imagens e vídeos em um knowledge graph local e consultável (`graphify query`, `graphify path`, `graphify explain`), substituindo greps manuais.
+Make `graphify` available across all projects, regardless of the active agent harness (Claude Code, OpenAI Codex, Kilo Code, GitHub Copilot CLI, Google Antigravity). Graphify parses code, docs, images, and architecture into a searchable local knowledge graph (`graphify query`, `graphify path`, `graphify explain`), replacing manual regex searching.
 
-O código é parseado localmente via tree-sitter (sem LLM, nada sai da máquina). Apenas a passada semântica sobre docs/mídia usa o modelo da harness, se configurado.
+Code parsing is performed locally via tree-sitter AST (zero LLM token cost, zero data leaves the machine).
 
-Esta skill pode ser acionada sozinha (`/graphify`) ou junto com a skill `init`. Ela é **idempotente**: sempre checa a instalação antes de agir.
+This skill is idempotent and can be executed standalone (`/graphify`) or alongside `/init`.
 
-# Pré-requisitos
+## Language Boundary (Mandatory)
 
-- Shell com acesso a `winget` (Windows) ou `curl` + `sh` (Unix) para bootstrap do `uv`, caso ausente.
-- Permissão para instalar o CLI `graphifyy` (via `uv`/`pipx`) e escrever arquivos de registro no projeto (`--project`).
+Instructions in this file are in English solely for internal agent control. All user interaction, explanations, status reports, graph summaries, and code comments MUST remain strictly in Brazilian Portuguese (`pt-BR`).
 
-# Instruções de Execução
+# Prerequisites
 
-## 1. Guard de instalação (lazy-install)
+- Shell with access to `winget` (Windows) or `curl` + `sh` (Unix) for `uv` bootstrap if missing.
+- Permission to install `graphifyy` (via `uv tool` or `pipx`) and write project-scoped registration files (`--project`).
 
-Verifique se o CLI já existe:
+# Execution Workflow
+
+## 1. Installation Guard (Lazy-Install)
+Check if the CLI is already available:
 
 ```bash
 graphify --version
 ```
 
-Se o comando falhar (`command not found`), siga para a etapa 2. Se existir, pule para a etapa 3.
+- If present, skip directly to **Step 3**.
+- If command fails (`command not found`), proceed to **Step 2**.
+- *Note:* In PowerShell, execute `graphify .` (without a leading slash).
 
-> No PowerShell, use `graphify .` (sem a barra inicial) em vez de `/graphify .` — a barra é separador de path no PowerShell.
+## 2. Install CLI (`graphifyy`)
+The official PyPI package is **`graphifyy`** (with double-y); the resulting binary command is `graphify`.
 
-## 2. Instalar o CLI `graphify`
-
-O pacote PyPI oficial é **`graphifyy`** (duplo-y); o comando resultante é `graphify`.
-
-### 2.1. Garantir o `uv`
-
+### 2.1 Ensure `uv` Runtime
 ```bash
 uv --version
 ```
+If missing:
+- **Windows:** `winget install astral-sh.uv`
+- **Unix:** `curl -LsSf https://astral.sh/uv/install.sh | sh`
+- Run `uv tool update-shell` and refresh terminal PATH if necessary.
 
-Se ausente:
-
-- Windows: `winget install astral-sh.uv`
-- Unix: `curl -LsSf https://astral.sh/uv/install.sh | sh`
-
-Depois: `uv tool update-shell` e abra um novo terminal se o binário não for encontrado.
-
-### 2.2. Instalar o pacote
-
+### 2.2 Install Package
 ```bash
 uv tool install graphifyy
 ```
-
-Fallbacks, se `uv` não for viável:
-
+Fallback options if `uv` is unavailable:
 ```bash
 pipx install graphifyy
-# ou
+# or
 pip install graphifyy
 ```
+Verify installation: `graphify --version`.
 
-Confirme: `graphify --version`. Se ainda não for encontrado após `uv`/`pipx`, rode `uv tool update-shell` (ou `pipx ensurepath`) e abra um novo terminal.
-
-## 3. Registrar nas 5 plataformas (project-scoped)
-
-Rode um a um, tolerando instalações já existentes. O flag `--project` escreve os arquivos dentro do repo (committáveis):
+## 3. Register Across the 5 Platforms (Project-Scoped)
+Execute registration with the `--project` flag to write commit-friendly config files into the workspace:
 
 ```bash
 graphify claude install --project
@@ -78,65 +71,37 @@ graphify copilot install --project
 graphify antigravity install --project
 ```
 
-- **Antigravity** escreve em `.agents/rules` + `.agents/workflows`. Se a flag `--project` não for aceita por essa subação, rode sem a flag e reporte o local dos arquivos.
-- **Kilo** também cria o comando nativo `.kilo/command/graphify.md` e o plugin `.kilo/plugins/graphify.js` + registro em `.kilo/kilo.json`/`.kilo.jsonc`.
+- **Antigravity:** Writes to `.agents/rules` and `.agents/workflows`. If `--project` is unsupported by this specific subcommand, run without `--project` and report file locations.
+- **Kilo:** Generates native command `.kilo/command/graphify.md`, plugin `.kilo/plugins/graphify.js`, and entries in `.kilo/kilo.json` / `.kilo.jsonc`.
 
-## 4. Gerar o grafo inicial
-
+## 4. Build Initial Knowledge Graph
 ```bash
 graphify .
 ```
+This generates the `graphify-out/` directory:
+- `graphify-out/graph.html`: Interactive browser graph visualization with interactive search.
+- `graphify-out/GRAPH_REPORT.md`: Conceptual highlights, key couplings, and suggested queries.
+- `graphify-out/graph.json`: Full serialized graph for offline agent queries.
 
-Isso cria `graphify-out/`:
-
-```
-graphify-out/
-├── graph.html       abra no navegador — nós clicáveis, filtros, busca
-├── GRAPH_REPORT.md  destaques: conceitos-chave, conexões surpreendentes, perguntas sugeridas
-└── graph.json       o grafo completo — consulte sem reler arquivos
-```
-
-Para projeto recém-criado (poucos arquivos), o grafo será pequeno; o código é AST local, sem custo de API.
-
-## 5. Versionar e manter
-
-Sugira o `git add` dos arquivos criados pelo registro e de `graphify-out/` (feito para ser commitado em equipe). Adicione ao `.gitignore`:
-
-```
+## 5. Version Control and Maintenance
+Add the following line to `.gitignore` to avoid committing cost caches:
+```text
 graphify-out/cost.json
 ```
+Suggest `git add` for registered platform configs and `graphify-out/`.
 
-Comandos de uso contínuo:
-
+### Daily CLI Commands
 ```bash
 graphify query "o que conecta auth ao banco?"
 graphify path "UserService" "DatabasePool"
 graphify explain "RateLimiter"
-graphify hook install     # reconstrói o grafo a cada commit (AST, sem custo de API)
-graphify . --update       # re-extrai apenas arquivos alterados
+graphify hook install     # Auto-rebuilds graph on git commits (local AST)
+graphify . --update       # Incremental graph re-extraction
 ```
 
-# Regras e Restrições
+# Rules and Constraints
 
-- **Idempotência:** sempre checar `graphify --version` antes de instalar; não reinstalar se já presente.
-- **Escopo:** usar `--project` para que os arquivos de registro e `graphify-out/` vivam no repo e possam ser commitados.
-- **Não sobrescrever sem comparar:** se o registro escrever sobre adapters existentes (ex.: `AGENTS.md`, `.agents/rules`), confira o diff antes de confirmar.
-- **Sem build se não pedido:** se o usuário quiser só a instalação/registro, use a variação `--sem-build` e pule a etapa 4.
-- **Não commitar automaticamente:** o agente só sugere o `git add`; o commit segue a skill `commit`, sob pedido explícito.
-- **Respeitar `LINGUAGEM_PROJETO`:** o graphify é agnóstico a stack (tree-sitter cobre ~40 linguagens); nada muda no manifesto do projeto.
-
-# Exemplo de uso
-
-```text
-Usuário: "usa o graphify no projeto"
-Agente:
-  1. graphify --version          → ausente
-  2. winget install astral-sh.uv → uv tool install graphifyy
-  3. graphify claude install --project
-     graphify codex install --project
-     graphify kilo install --project
-     graphify copilot install --project
-     graphify antigravity install --project
-  4. graphify .                  → cria graphify-out/
-  5. sugere: git add .kilo .codex .claude .agents graphify-out/ (conforme plataformas)
-```
+- **Idempotency:** Always check `graphify --version` before attempting installation.
+- **Project Scope:** Always use `--project` so configuration files belong to the repository.
+- **Diff Safety:** Do not overwrite existing adapter files (`AGENTS.md`, `.agents/rules/`) without checking diffs.
+- **Explicit Version Control:** Suggest `git add` only; follow the `commit` skill upon explicit user request.

@@ -1,20 +1,30 @@
-# Fluxo de Trabalho - Estudo
+---
+trigger: always_on
+---
 
-## Princípios
+# Study Workflow
 
-- Explique decisões técnicas relevantes.
-- Priorize exemplos pequenos e verificáveis.
-- Registre aprendizados em `.metadocs/` quando o estudo evoluir.
-- Preserve organização e legibilidade mesmo em experimentos.
+## Language Boundary (Mandatory)
 
-## Etapas
+- English in instruction files is solely the internal instruction language. It MUST NOT change the project's output language.
+- Unless the user explicitly requests another language, agents MUST produce all natural-language output in Brazilian Portuguese (pt-BR), including responses, plans, summaries, documentation, code comments, error messages, and user-facing text.
+- Preserve UTF-8 encoding and correct Portuguese diacritics in every pt-BR text.
 
-1. **Descoberta:** entenda objetivo, stack e ponto atual do estudo.
-2. **Plano:** descreva a próxima experiência prática.
-3. **Execução:** implemente em passos pequenos.
-4. **Verificação:** rode checks ou exemplos que provem o conceito.
-5. **Registro:** atualize roadmap, histórico ou walkthrough quando fizer sentido.
+## Principles
 
-## Didática
+- Explain relevant technical decisions and trade-offs.
+- Prioritize small, verifiable, and isolated examples.
+- Document learnings in `.metadocs/` as the study evolves.
+- Maintain clean organization and readability even in experimental code.
 
-Comentários no código devem explicar decisões não óbvias. Evite comentar cada linha quando nomes expressivos bastarem.
+## Steps
+
+1. **Discovery:** understand the goal, stack, and current progress of the study.
+2. **Plan:** outline the next practical experiment or lesson step.
+3. **Execution:** implement in small, testable increments.
+4. **Verification:** run checks, tests, or examples that validate the concept.
+5. **Record:** update roadmaps, history, or walkthrough documents as appropriate.
+
+## Didactics and Code Comments
+
+Code comments must explain non-obvious decisions and concepts. Avoid line-by-line restatements when expressive naming is sufficient.

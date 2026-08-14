@@ -1,21 +1,25 @@
 ﻿---
 trigger: model_decision
-description: Regras para Python, gerenciamento com uv, tipagem moderna e docstrings RST.
+description: Python rules for uv dependency management, modern typing, and RST docstrings.
 ---
 
-# Regras Específicas para Python:
+# Python Rules
 
-Este arquivo define todas as regras específicas para projetos Python.
+This file defines the Python-specific rules for this project.
 
-## 1: Gerenciamento de Dependências com `uv`
-Este projeto adotou o **uv** (Astral) como gerenciador de pacotes e ambientes padrão.
+## Language Boundary
 
-**Regras de Execução:**
-- Use EXCLUSIVAMENTE o `uv` para tudo relacionado a pacotes, ambientes virtuais e execução.
-- **NUNCA** use `pip`, `virtualenv` ou `poetry` diretamente.
-- **Não** edite o `pyproject.toml` manualmente para adicionar dependências.
+English in this file is instruction-only. Unless the user explicitly requests another language, produce responses, documentation, code comments, error messages, and user-facing text in Brazilian Portuguese (pt-BR). Use pt-BR for domain-specific Python names, subject to the global code rules.
 
-**Comandos Padrão:**
+## 1: Dependency Management with `uv`
+This project uses **uv** (Astral) as its standard package and environment manager.
+
+**Execution Rules:**
+- Use `uv` EXCLUSIVELY for packages, virtual environments, and execution.
+- **NEVER** use `pip`, `virtualenv`, or `poetry` directly.
+- Do **not** edit `pyproject.toml` manually to add dependencies.
+
+**Standard Commands:**
 ```bash
 # Adicionar lib de produção
 uv add numpy
@@ -30,31 +34,31 @@ uv run main.py
 uv run pytest
 ```
 
-## 1.1: Ambiente Dev Container:
-No Docker, o `uv` já está configurado. O Dockerfile cuida da instalação inicial (`uv sync`).
+## 1.1: Dev Container Environment
+In Docker, `uv` is already configured. The Dockerfile handles initial installation (`uv sync`).
 
-**Comandos no Container:**
+**Commands in the Container:**
 ```bash
 # Se precisar adicionar algo rápido (mas idealmente use uv add fora e rebuilde)
 uv add pacote
 ```
 
-## 2: Padrão de Código e Tipagem (Type Hints)
-- **Tipagem Moderna (Python 3.10+)**: Use os tipos nativos (`list`, `dict`, `tuple`) em vez de importá-los do módulo `typing`.
-- **Uniões**: Use o operador `|` (ex: `str | None` em vez de `Optional`).
-- **Linting/Formatação**: Siga o padrão PEP 8. Assuma o uso do **Ruff** (também da Astral) para formatação e linting, caso precise sugerir correções de estilo.
+## 2: Code and Typing Standard (Type Hints)
+- **Modern typing (Python 3.10+)**: Use built-in types (`list`, `dict`, `tuple`) instead of importing them from `typing`.
+- **Unions**: Use the `|` operator (for example, `str | None` instead of `Optional`).
+- **Linting/formatting**: Follow PEP 8. Assume **Ruff** (also by Astral) for formatting and linting when suggesting style corrections.
 
-## 3: Padrão de Documentação (Docstrings)
-O agente deve seguir estritamente o formato **ReStructuredText (RST)** padrão Sphinx.
+## 3: Documentation Standard (Docstrings)
+Agents MUST strictly follow the Sphinx-standard **ReStructuredText (RST)** format. Write docstrings in pt-BR unless the user explicitly requests another language.
 
-**Estrutura Obrigatória:**
-1. **Resumo**: O que o método/classe faz.
-2. **Detalhamento (Opcional)**: Regras de negócio e validações.
-3. **Exemplo**: Bloco de código funcional (`.. code-block:: python`).
-4. **Notas (Opcional)**: Avisos (`.. note::`).
-5. **Typing**: Uso obrigatório de *Type Hints* nos argumentos e retorno.
+**Required Structure:**
+1. **Summary**: What the method/class does.
+2. **Details (optional)**: Business rules and validations.
+3. **Example**: A functional code block (`.. code-block:: python`).
+4. **Notes (optional)**: Warnings (`.. note::`).
+5. **Typing**: *Type hints* are required for arguments and return values.
 
-**Template Canônico (Referência Absoluta):**
+**Canonical Template (Authoritative Reference):**
 ```python
 from typing import Any
 
@@ -102,4 +106,3 @@ class GerenciadorUsuarios:
         """
         # ... implementação ...
 ```
-

@@ -1,68 +1,61 @@
 ---
 name: init
 alias: inicia_projeto
-description: Gera o contexto inicial de um projeto ou estudo recém-criado.
-tags: [setup, inicialização, projeto, scaffold, bootstrap, stack]
+description: Generates the initial context, rules, metadocs, and structure for newly initialized projects or studies based on the detected tech stack.
+tags: [setup, initialization, project, scaffold, bootstrap, stack]
 triggers: ["inicia o projeto", "setup inicial", "configura o ambiente", "init", "inicializar"]
 ---
 
-# Propósito
+# Purpose
 
-Padronizar um repositório novo ou recém-criado com regras, metadocs e README coerentes com a stack detectada.
+Standardize a new or uninitialized repository with rules, metadocs, adapters, and a `README.md` coherent with the detected technology stack.
 
-> Opcional: após a inicialização, a skill `graphify` pode ser acionada (junto ou na sequência) para instalar e registrar o knowledge graph local em todas as harnesses e gerar o grafo inicial.
+> Optional follow-up: After initialization, the `graphify` skill can be triggered to install and register the local knowledge graph across all harnesses and build the initial visual graph.
 
-# Workflow
+## Language Boundary (Mandatory)
 
-## 1. Identificar stack
+Instructions in this file are in English solely for internal agent control. All user interaction, generated `README.md`, `ROADMAP.md`, `HISTORY.md`, explanations, and code comments MUST remain strictly in Brazilian Portuguese (`pt-BR`).
 
-Prioridade:
+# Execution Workflow
 
-1. `package.json` -> JavaScript/TypeScript
-2. `pyproject.toml` ou `requirements.txt` -> Python
-3. `go.mod` -> Go
-4. `Cargo.toml` -> Rust
-5. `composer.json` -> PHP
-6. `pom.xml` ou `build.gradle` -> Java
-7. Extensões predominantes em `src/`
+## 1. Detect Stack and Language
+Detect the active technology stack following this priority order:
+1. `package.json` → JavaScript/TypeScript
+2. `pyproject.toml` or `requirements.txt` → Python
+3. `go.mod` → Go
+4. `Cargo.toml` → Rust
+5. `composer.json` → PHP
+6. `pom.xml` or `build.gradle` → Java
+7. Predominant file extensions inside `src/` or workspace root.
 
-## 2. Criar estrutura mínima
-
-Se não existirem, crie:
-
-- `AGENTS.md`
+## 2. Scaffold Minimal Repository Structure
+If they do not already exist, create:
+- `AGENTS.md` (universal adapter)
 - `.agents/rules/workflow.md`
 - `ROADMAP.md`
 - `HISTORY.md`
 - `.metadocs/implementation_plan/`
 - `.metadocs/implemented/`
-- `README.md`
+- `README.md` (in `pt-BR`)
 
-Use os templates em `resources/` quando disponíveis.
+## 3. Configure Project Language
+- Replace `> LINGUAGEM_PROJETO: <linguagem>` in adapters with the detected stack name.
+- Ensure `.agents/rules/<linguagem>.md` is referenced when matching rules exist.
+- If the language does not yet have a dedicated rule file, record this as a backlog item in `ROADMAP.md`.
 
-## 3. Configurar linguagem
+## 4. Finalize and Report
+Present a summary in `pt-BR` detailing:
+- Detected stack and configuration;
+- Created or preserved files;
+- Recommended next steps;
+- Assessment of whether Docker setup is needed.
 
-- Substitua `> LINGUAGEM_PROJETO: <linguagem>` pela stack detectada.
-- Garanta que exista `.agents/rules/<linguagem>.md` quando a linguagem fizer parte do template.
-- Se a linguagem não tiver regra dedicada, registre isso como pendência em `ROADMAP.md`.
+## 5. Optional Knowledge Graph Mapping (`graphify`)
+- Offer the user the option to execute the `graphify` skill to install and register the knowledge graph across all 5 harnesses (`claude`, `codex`, `kilo`, `copilot`, `antigravity`) with `--project` scope and generate the initial code graph.
+- Do NOT run graphify installation automatically without user confirmation.
 
-## 4. Finalizar
+# Rules and Constraints
 
-Informe:
-
-- linguagem detectada;
-- arquivos criados ou preservados;
-- próximos passos recomendados;
-- se o projeto parece pronto para Docker ou precisa de configuração manual.
-
-## 5. Mapeamento opcional (graphify)
-
-Etapa **opcional**, acionável junto com `init` ou na sequência:
-
-- Ofereça ao usuário executar a skill `graphify` para instalar o CLI e registrar o knowledge graph em todas as harnesses (`claude`, `codex`, `kilo`, `copilot`, `antigravity`) no modo project-scoped, além de gerar o grafo inicial.
-- Não execute a instalação sem que o usuário confirme.
-
-# Restrições
-
-- Não sobrescreva documentação existente sem comparar conteúdo.
-- Não instale dependências durante a inicialização documental.
+- **No Destructive Overwrite:** Never overwrite existing documentation or user-authored notes without explicit comparison.
+- **No Unrequested Installs:** Do not install heavy dependencies or run global setups during purely documentation/scaffold initialization.
+- **Language Invariant:** All created documentation and user reports MUST be in `pt-BR`.

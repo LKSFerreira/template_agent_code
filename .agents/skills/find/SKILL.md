@@ -1,114 +1,84 @@
 ---
 name: find
 alias: busca_skills
-description: Descobre e instala skills do ecossistema aberto (skills.sh) quando o agente precisa de capacidades extras.
-tags: [skills, marketplace, busca, instalação, extensão, ecossistema, npx]
+description: Discovers and installs skills from the open ecosystem (skills.sh) when the agent requires external specialized capabilities.
+tags: [skills, marketplace, search, install, extension, ecosystem, npx]
 triggers: ["busca uma skill", "instala skill", "tem skill para isso", "find skill", "skills.sh", "procura uma skill"]
 ---
 
-# Propósito
+# Purpose
 
-Use esta skill quando o usuário pedir para buscar, descobrir ou instalar skills do ecossistema aberto. O marketplace em [skills.sh](https://skills.sh/) é compatível com todos os agentes: Copilot CLI, Codex, Gemini, Antigravity, Claude Code.
+Use this skill whenever searching for, evaluating, or installing third-party agent skills from the open ecosystem ([skills.sh](https://skills.sh/)). Compatible across agent harnesses (Copilot CLI, Codex, Gemini, Antigravity, Claude Code).
 
-# Pré-requisitos
+## Language Boundary (Mandatory)
 
-- Node.js instalado (para usar `npx`).
-- Conexão com a internet.
+Instructions in this file are in English solely for internal agent control. All user interaction, search summaries, recommendations, and prompts MUST remain strictly in Brazilian Portuguese (`pt-BR`).
 
-# Instruções de Execução
+# Prerequisites
 
-## 1. Entender a necessidade
+1. Node.js installed and available in PATH (for `npx`).
+2. Internet connectivity.
 
-Identifique:
-- O **domínio** (ex: React, testes, deploy, banco de dados)
-- A **tarefa específica** (ex: escrever testes, criar animações, revisar PRs)
-- Se é algo comum o suficiente para que uma skill provavelmente exista
+# Execution Workflow
 
-## 2. Buscar skills
+## 1. Identify Need
+Map:
+- The target technical domain (e.g., React performance, Postgres tuning, E2E testing).
+- The specific task to automate.
 
-Execute a busca usando o CLI:
+## 2. Search Skills
+Execute the CLI search:
 
 ```bash
-npx skills find [termo de busca]
+npx skills find [search_query]
 ```
 
-Exemplos:
-- Usuário pergunta "como otimizo meu React?" → `npx skills find react performance`
-- Usuário pede "ajuda com PR reviews" → `npx skills find pr review`
-- Usuário quer "gerar changelog" → `npx skills find changelog`
+Examples:
+- User asks "como otimizo meu React?" → `npx skills find react performance`
+- User asks "ajuda com PR reviews" → `npx skills find pr review`
+- User asks "gerar changelog" → `npx skills find changelog`
 
-Para filtrar por autor confiável:
+Filter by trusted organizations:
 ```bash
-npx skills find [termo] --owner vercel-labs
+npx skills find [query] --owner vercel-labs
 ```
 
-## 3. Verificar qualidade antes de recomendar
+## 3. Evaluate Quality and Security
+Before recommending any skill to the user, verify:
+- **Installation count:** Prefer skills with 1,000+ installs. Treat <100 installs with extreme caution.
+- **Source reputation:** Official/verified sources (`vercel-labs`, `anthropics`, `microsoft`) are strongly preferred.
+- **GitHub stars:** Scrutinize repos with low star counts or unverified authors.
 
-Antes de recomendar uma skill, valide:
+## 4. Present Options to User
+Present recommended skills to the user in `pt-BR` with:
+- Skill name and functionality summary;
+- Source organization and install count;
+- Installation command and skills.sh link.
 
-- **Instalações**: prefira skills com 1K+ instalações. Cautela com menos de 100.
-- **Reputação da fonte**: fontes oficiais (`vercel-labs`, `anthropics`, `microsoft`) são mais confiáveis.
-- **Stars no GitHub**: repositório com menos de 100 stars deve ser tratado com ceticismo.
-
-## 4. Apresentar opções ao usuário
-
-Ao encontrar skills relevantes, apresente:
-
-- Nome e o que ela faz
-- Quantidade de instalações e fonte
-- Comando de instalação
-- Link para mais detalhes
-
-Exemplo de resposta:
-
-```
-Encontrei uma skill que pode ajudar! A "react-best-practices" oferece
-guidelines de otimização React/Next.js da Vercel Engineering.
-(185K instalações)
-
-Para instalar:
-npx skills add vercel-labs/agent-skills@react-best-practices
-
-Mais detalhes: https://skills.sh/vercel-labs/agent-skills/react-best-practices
-```
-
-## 5. Instalar se o usuário aprovar
+## 5. Install Upon Explicit Approval
+Once the user explicitly confirms installation:
 
 ```bash
 npx skills add <owner/repo@skill> -g -y
 ```
 
-- `-g` instala globalmente (nível do usuário)
-- `-y` pula confirmações
+- `-g`: Installs globally (user level).
+- `-y`: Skips interactive confirmation prompts.
 
-## 6. Verificar atualizações
-
+## 6. Maintenance Commands
 ```bash
-npx skills check    # verifica atualizações
-npx skills update   # atualiza todas
+npx skills check    # Check for skill updates
+npx skills update   # Update all installed skills
 ```
 
-# Categorias comuns
+# Fallback: When No Suitable Skill Exists
+If no quality skill is found:
+1. Inform the user in `pt-BR`.
+2. Propose solving the problem directly using core agent capabilities.
+3. Suggest creating a tailored in-repo skill using `/create-skill`.
 
-| Categoria | Termos de busca |
-|---|---|
-| Desenvolvimento web | react, nextjs, typescript, css, tailwind |
-| Testes | testing, jest, playwright, e2e |
-| DevOps | deploy, docker, kubernetes, ci-cd |
-| Documentação | docs, readme, changelog, api-docs |
-| Qualidade de código | review, lint, refactor, best-practices |
-| Design | ui, ux, design-system, accessibility |
-| Produtividade | workflow, automation, git |
+# Rules and Constraints
 
-# Quando nenhuma skill for encontrada
-
-Se nada for encontrado:
-1. Informe que não encontrou skill existente.
-2. Ofereça ajudar com a tarefa diretamente usando capacidades gerais.
-3. Sugira criar uma skill própria usando a skill `/create-skill`.
-
-# Regras e Restrições
-
-- **NUNCA** instale uma skill sem aprovação explícita do usuário.
-- **Sempre** verifique reputação e contagem de instalações antes de recomendar.
-- **Prefira** skills de fontes oficiais quando houver alternativas equivalentes.
+- **Explicit User Consent:** NEVER install an external skill without explicit user approval.
+- **Reputation Check:** Always audit installation counts and repository source before recommending.
+- **Language:** All interaction and skill evaluation summaries MUST be in `pt-BR`.

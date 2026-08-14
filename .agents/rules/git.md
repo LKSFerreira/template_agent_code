@@ -1,13 +1,14 @@
 ---
 trigger: always_on
-description: Regras de versionamento, commits e PRs.
+description: Version-control, commit, and pull-request rules.
 ---
 
-# Regras Git
+# Git Rules
 
-- Commit, push e PR exigem solicitação explícita do usuário.
-- Commits devem ser atômicos e representar um único objetivo lógico.
-- Não use `git add .`, `git add -A` ou `git commit -a` quando houver mudanças heterogêneas.
-- Mensagens de commit devem seguir a skill `.agents/skills/commit/`.
-- Textos de PR devem seguir a skill `.agents/skills/pr/`.
-- Nunca reverta mudanças que possam ter sido feitas pelo usuário sem aprovação clara.
+- Commit, push, and pull-request actions require an explicit user request.
+- Keep commits atomic: each commit MUST represent one logical objective.
+- Do not use `git add .`, `git add -A`, or `git commit -a` when changes are heterogeneous.
+- Commit messages MUST follow `.agents/skills/commit/`.
+- Pull-request text MUST follow `.agents/skills/pr/`.
+- Unless the user explicitly requests another language, write commit messages and pull-request text in Brazilian Portuguese (pt-BR). English in this file is instruction-only.
+- Never revert changes that may have been made by the user without clear approval.

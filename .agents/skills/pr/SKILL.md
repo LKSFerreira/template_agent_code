@@ -1,43 +1,45 @@
 ---
 name: pr
 alias: cria_pr
-description: Gera o texto descritivo e estético de Pull Requests baseando-se estritamente no template obrigatório, com foco impecável em formatação.
-tags: [git, pull-request, pr, review, merge, github]
+description: Generates clean, aesthetic, and structured Pull Request descriptions strictly adhering to the repository template and formatting standards.
+tags: [git, pull-request, pr, review, merge, github, changelog]
 triggers: ["abre o pr", "cria o pull request", "texto do pr", "pr", "pull request"]
 ---
 
-# 🎯 Propósito
+# Purpose
 
-Use esta skill SEMPRE que for solicitado a criar, formatar ou rascunhar um texto de Pull Request (PR). A estética e o rigor técnico para o usuário são críticos. Nunca crie PRs genéricos sem usar esta estrutura.
+Use this skill whenever requested to compose, format, or draft a Pull Request (PR) description. Technical rigor, clarity, and aesthetic formatting are essential. Never generate unformatted or generic PR descriptions.
 
-# 📋 Pré-requisitos
+## Language Boundary (Mandatory)
 
-- Verifique os commits incluídos nas alterações ou leia o log de diff mais recente para entender o escopo do que foi desenvolvido.
-- Formule todas as métricas, os impactos técnicos arquiteturais e como os testes devem ser rodados.
+Instructions in this file are in English solely for internal agent control. All PR descriptions, summaries, technical details, validation instructions, and dialogue MUST remain strictly in Brazilian Portuguese (`pt-BR`).
 
-# 🛠️ Instruções de Execução (Workflow)
+# Prerequisites
 
-1. **Reunir Contexto:** Identifique qual das frentes do projeto (.docker, backend/python, app/node) foi afetada e liste as mudanças por categorias.
-2. **Carregar o Molde:** Utilize **exatamente** o template localizado em `resources/pr_template.md`.
-3. **Preenchimento:** Substitua os espaços entre colchetes `[ ]` pelo conteúdo técnico apropriado, prestando MUITA ATENÇÃO às Regras de Formatação abaixo.
-4. **Entrega:** Imprima a saída final em um Code Block Markdown (` ```markdown `).
+1. Review commits included in the target branch or inspect recent `git log` and `git diff` to understand the full scope of changes.
+2. Identify architectural impacts, resolved issues, and validation/testing commands.
 
-# 🚨 Regras Críticas de Formatação de Links (Guardrails) 🚨
+# Execution Workflow
 
-Essas regras não admitem falhas. A quebra delas invalida o PR:
+1. **Gather Context:** Map affected project areas (infrastructure, backend, frontend, database) and group modifications logically.
+2. **Load Template:** Strictly use the official template in `resources/pr_template.md`.
+3. **Populate Content:** Replace bracket placeholders `[ ]` with accurate technical descriptions in `pt-BR`, adhering strictly to the Link Formatting Guardrails below.
+4. **Deliver Output:** Present the finalized PR text enclosed within a Markdown code block (````markdown ... ````).
 
-1. **PROIBIDO CAMINHOS ABSOLUTOS:** NUNCA use o protocolo `cci:`, `file:///` ou caminhos absolutos do Windows (ex: `c:/Users/...`).
-2. **PROIBIDO LINKS DUPLOS/SMART LINKS:** Nunca envolva links já formatados com colchetes extras (ex: `[[arquivo](link)]`).
-3. **OBRIGATÓRIO:** Ao citar arquivos na seção de "Alterações Realizadas", use EXATAMENTE e APENAS o formato Markdown padrão relativo.
-   - ✅ Correto: `[app/controllers/api_controller.py](app/controllers/api_controller.py)`
-   - ✅ Correto: `[tests/test_main.py](tests/test_main.py)`
-   - ❌ Incorreto: `[[app/main.py](cci:7://...)]`
-   - ❌ Incorreto: `[arquivo](file:///c:/Users/...)`
+# Critical Link Formatting Guardrails (NON-NEGOTIABLE)
 
-Nenhum link ou referência deve ter algo como `(cci:7://file:///c:/)`.
+Breaking link formatting rules invalidates the PR description:
 
-# 🎨 Regras de Estilo
+1. **NO ABSOLUTE PATHS:** NEVER use `file:///`, `cci:`, or local operating system paths (e.g. `c:/Users/...`).
+2. **NO NESTED/SMART LINKS:** Never wrap formatted markdown links with extra brackets (e.g. `[[file](link)]`).
+3. **STANDARD RELATIVE LINKS ONLY:** When referencing files in the changes section, use ONLY clean relative markdown links:
+   - ✅ Correct: `[app/controllers/api_controller.py](app/controllers/api_controller.py)`
+   - ✅ Correct: `[tests/test_main.py](tests/test_main.py)`
+   - ❌ Forbidden: `[[app/main.py](cci:7://...)]`
+   - ❌ Forbidden: `[arquivo](file:///c:/Users/...)`
 
-- **Idiomas:** Sempre em `pt-BR`.
-- **Estética:** Mantenha fielmente os emojis do template, os hífens organizados e os títulos principais das áreas de mudanças.
-- Tente categorizar logicamente: Agrupe refatorações em _Melhorias de Arquitetura_ e correções urgentes em outra categoria com o devido emoji de escudo.
+# Style and Aesthetic Rules
+
+- **Language:** Strictly Brazilian Portuguese (`pt-BR`).
+- **Visual Presentation:** Preserve template emojis, structured bullet points, and section dividers.
+- **Categorization:** Group changes logically (e.g., Architecture Improvements, Security/Error Handling, Typings/Backend).

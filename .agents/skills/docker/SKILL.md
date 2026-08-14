@@ -1,41 +1,66 @@
 ---
 name: docker
 alias: ambiente_docker
-description: Gerencia setup e manutenção do ambiente Docker Compose usando os templates oficiais do repositório.
-tags: [docker, compose, container, devcontainer, infraestrutura, ambiente]
+description: Manages setup, configuration, and maintenance of Docker Compose development environments using official repository templates.
+tags: [docker, compose, container, devcontainer, infrastructure, environment]
 triggers: ["sobe o docker", "configura docker", "compose", "container", "docker"]
 ---
 
-# Propósito
+# Purpose
 
-Use esta skill quando o usuário pedir `/setup_docker`, ajuste de containers, correção de Compose ou manutenção de dependências em ambiente Docker.
+Use this skill whenever setting up Docker environments, creating or refining `.docker/compose.yaml`, configuring stack-specific Dockerfiles, or troubleshooting containerized workflows.
 
-# Setup
+## Language Boundary (Mandatory)
 
-1. Identifique a stack pelo projeto e pela tag `LINGUAGEM_PROJETO`.
-2. Use templates em `.agents/templates/.docker/`.
-3. Crie `.docker/` na raiz do projeto, se não existir.
-4. Copie o Dockerfile da stack escolhida para `.docker/`.
-5. Gere ou ajuste `.docker/compose.yaml` usando serviços padrão:
-   - `app` para aplicação;
-   - `database` para PostgreSQL quando necessário.
-6. Copie `.agents/templates/.docker/.env.example` para `.env.example`.
-7. Crie `.env` local apenas quando o usuário autorizar ou quando o fluxo exigir execução local.
+Instructions in this file are in English solely for internal agent control. All user interaction, explanations, status reports, and script comments MUST remain strictly in Brazilian Portuguese (`pt-BR`).
 
-# Regras
+# Prerequisites
 
-- Não crie Dockerfile do zero se houver template compatível.
-- Os Dockerfiles ficam em `.docker/`.
-- Use `postgres` como nome da stack e do serviço de banco.
-- `dev.sh` deve usar `docker compose -f .docker/compose.yaml`.
-- `exec.sh` deve executar comandos no serviço `app`.
-- Não instale dependências no host quando Docker estiver ativo.
+1. Identify the active tech stack from `LINGUAGEM_PROJETO` or workspace files.
+2. Locate official templates in `.agents/templates/.docker/`.
 
-# Comandos
+# Execution Workflow
+
+1. **Scaffold Container Directory:**
+   - Ensure the `.docker/` directory exists at the repository root.
+   - Copy the appropriate template Dockerfile from `.agents/templates/.docker/` into `.docker/`.
+   - Never build a Dockerfile from scratch if a pre-existing repository template matches the stack.
+
+2. **Configure Compose Services:**
+   - Generate or adjust `.docker/compose.yaml` using canonical service names:
+     - `app`: Main application service;
+     - `database`: PostgreSQL service (when persistence is required).
+   - Ensure volume mounts preserve local source-code synchronization.
+
+3. **Configure Environment Variables:**
+   - Copy `.agents/templates/.docker/.env.example` to the root `.env.example`.
+   - NEVER commit `.env`; ensure `.env` is listed in `.gitignore`.
+
+4. **Verify Shell Scripts:**
+   - `dev.sh` must execute `docker compose -f .docker/compose.yaml up`.
+   - `exec.sh` must execute commands inside the `app` container: `docker compose -f .docker/compose.yaml exec app <command>`.
+
+5. **Validate Setup:**
+   - Run `docker compose -f .docker/compose.yaml config` to validate compose syntax.
+
+# Canonical Commands
 
 ```bash
+# Start container environment
 bash dev.sh
+
+# Rebuild containers
 bash dev.sh --build
-bash exec.sh <comando>
+
+# Run command inside application container
+bash exec.sh <command>
+
+# Validate compose configuration
 docker compose -f .docker/compose.yaml config
 ```
+
+# Rules and Constraints
+
+- **No Host Dependencies:** Do not install dependencies or run build tools directly on the host machine when Docker is configured.
+- **Path Invariants:** All Dockerfiles and compose configs must reside in `.docker/`.
+- **Standard Names:** Service names must remain `app` and `database`.

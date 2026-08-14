@@ -1,33 +1,37 @@
 ---
-name: nome_ingles
-alias: nome_portugues
-description: Uma frase clara sobre o que essa skill faz e em que momento o agente deve usá-la.
-tags: [palavra-chave-1, palavra-chave-2, palavra-chave-3]
-triggers: ["frase que o usuário diria", "outra frase", "comando direto"]
+name: english_name
+alias: portuguese_alias
+description: A clear one-sentence summary of what this skill does and when the agent should trigger it.
+tags: [keyword-1, keyword-2, keyword-3]
+triggers: ["phrase user would say in portuguese", "alternative trigger phrase", "direct command"]
 ---
 
-# 🎯 Propósito
+# Purpose
 
-Explique resumidamente qual o objetivo desta skill e quando ela deve ser acionada.
-_Ex: "Use esta skill sempre que for solicitado a criar componentes React do zero."_
+State concisely what this skill accomplishes and the specific scenarios that trigger it.
+_Example: "Use this skill whenever requested to build React UI components from scratch."_
 
-# 📋 Pré-requisitos
+## Language Boundary (Mandatory)
 
-- Liste o que precisa já estar pronto ou configurado antes de eu começar a agir.
-- _Ex: O projeto já deve ter TailwindConfigurado._
+Instructions in this file are in English solely for internal agent control. All user interaction, generated code, comments, docstrings, commit messages, PR descriptions, and project documentation MUST remain strictly in Brazilian Portuguese (pt-BR).
 
-# 🛠️ Instruções de Execução (Passo a Passo)
+# Prerequisites
 
-Descreva exatamente a sequência lógica que eu devo seguir:
+- List required setup, environment states, or files that must exist before acting.
+- _Example: TailwindCSS must already be configured in the workspace._
 
-1. **Primeira ação:** Faça X verificando Y.
-2. **Segunda ação:** Crie o arquivo Z seguindo o padrão.
-3. **Terceira ação:** Valide as mudanças com o comando W.
+# Execution Workflow (Step-by-Step)
 
-# ⚠️ Regras e Restrições (Guardrails)
+Specify the exact sequence of actions the agent MUST follow:
 
-Regras rígidas que eu não posso quebrar de forma alguma:
+1. **Step 1:** Perform X and verify condition Y.
+2. **Step 2:** Create or update file Z adhering to project conventions.
+3. **Step 3:** Validate changes with command W.
 
-- **NUNCA:** Faça X sem perguntar ao usuário.
-- **SEMPRE:** Use o idioma pt-BR para comentários.
-- **PROIBIDO:** Usar bibliotecas externas sem autorização.
+# Rules and Constraints (Guardrails)
+
+Strict, non-negotiable execution guardrails:
+
+- **NEVER:** Perform destructive actions or broad unstaged operations without explicit user confirmation.
+- **ALWAYS:** Write all user-facing output, comments, and documentation in Brazilian Portuguese (`pt-BR`).
+- **PROHIBITED:** Introducing unauthorized third-party libraries or unverified assumptions.

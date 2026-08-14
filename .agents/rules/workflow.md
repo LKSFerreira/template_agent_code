@@ -2,28 +2,34 @@
 trigger: always_on
 ---
 
-# Fluxo de Trabalho Obrigatório
+# Required Workflow
 
-## Princípios
+## Language Boundary (Mandatory)
 
-- Entenda o contexto antes de alterar arquivos.
-- Prefira mudanças pequenas, verificáveis e alinhadas às regras do repositório.
-- Use skills em `.agents/skills/` quando a tarefa corresponder a uma automação existente.
-- Não execute commits, push ou abertura de PR sem pedido explícito.
-- Não simule execução: se precisar validar, execute o comando real ou declare que não foi possível.
+- English in instruction files is solely the internal instruction language. It MUST NOT change the project's output language.
+- Unless the user explicitly requests another language, agents MUST produce all natural-language output in Brazilian Portuguese (pt-BR), including responses, plans, summaries, documentation, code comments, error messages, and user-facing text.
+- Preserve UTF-8 encoding and correct Portuguese diacritics in every pt-BR text.
 
-## Etapas
+## Principles
 
-1. **Descoberta:** leia regras, documentação e arquivos afetados.
-2. **Plano:** defina a alteração mínima necessária e os riscos.
-3. **Execução:** implemente apenas o escopo solicitado.
-4. **Validação:** rode testes, checks ou auditoria estática compatíveis com o projeto.
-5. **Resumo:** informe o que mudou, como foi validado e qualquer limitação.
+- Understand the context before changing files.
+- Prefer small, verifiable changes that follow repository rules.
+- Use skills in `.agents/skills/` when the task matches an existing automation.
+- Do not commit, push, or open a pull request without an explicit request.
+- Do not simulate execution: when validation is needed, run the real command or state that it could not be run.
 
-## Gate de segurança
+## Steps
 
-Pare e alinhe com o usuário quando:
+1. **Discovery:** read the rules, documentation, and affected files.
+2. **Plan:** define the minimum necessary change and its risks.
+3. **Execution:** implement only the requested scope.
+4. **Validation:** run tests, checks, or static analysis compatible with the project.
+5. **Summary:** report what changed, how it was validated, and any limitations.
 
-- a alteração puder apagar dados ou sobrescrever trabalho externo;
-- houver ambiguidade de produto que mude a solução;
-- a validação exigir credenciais, serviços externos ou permissões indisponíveis.
+## Safety Gate
+
+Stop and align with the user when:
+
+- the change could delete data or overwrite external work;
+- product ambiguity could change the solution;
+- validation requires unavailable credentials, external services, or permissions.

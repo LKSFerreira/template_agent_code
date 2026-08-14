@@ -1,31 +1,43 @@
 ---
 name: review
 alias: revisao_codigo
-description: Revisa alterações de código com foco em bugs, regressões, segurança, arquitetura e lacunas de teste.
-tags: [review, revisão, code-review, qualidade, bugs, segurança]
+description: Reviews code modifications systematically with focus on bug detection, regression prevention, security vulnerabilities, architectural integrity, and test coverage.
+tags: [review, code-review, quality, bugs, security, architecture]
 triggers: ["revisa o código", "code review", "review", "analisa as mudanças", "revisão"]
 ---
 
-# Propósito
+# Purpose
 
-Use esta skill quando o usuário pedir revisão, auditoria de diff, análise de PR ou avaliação de risco técnico.
+Use this skill whenever reviewing code diffs, auditing Pull Requests, inspecting pending git modifications, or evaluating technical risk before merging or deployment.
 
-# Workflow
+## Language Boundary (Mandatory)
 
-1. Leia `git status`, `git diff --stat` e os diffs relevantes.
-2. Entenda o comportamento esperado pelos docs e testes existentes.
-3. Priorize achados por severidade.
-4. Aponte arquivo e linha quando possível.
-5. Diferencie bug real, risco, sugestão e pergunta aberta.
+Instructions in this file are in English solely for internal agent control. All review findings, risk analyses, suggestions, dialogue, and code commentary MUST remain strictly in Brazilian Portuguese (`pt-BR`).
 
-# Saída esperada
+# Execution Workflow
 
-- Findings primeiro, ordenados por severidade.
-- Perguntas ou pressupostos depois dos findings.
-- Resumo curto apenas no fim.
-- Se não houver problemas, diga isso claramente e informe lacunas de validação.
+1. **Map and Inspect Diffs:**
+   - Read `git status`, `git diff --stat`, and detailed unified diffs across changed files.
+   - Understand the intended business and technical objective from issues, metadocs, or test suites.
 
-# Restrições
+2. **Systematic Audit Categories:**
+   - **Correctness & Edge Cases:** Null checks, boundary conditions, async race conditions, resource leaks.
+   - **Security:** Injection vectors, unvalidated inputs, credential exposure, missing authorization.
+   - **Performance & Scalability:** Unindexed queries, N+1 patterns, unmemoized expensive calculations.
+   - **Architecture & Clean Code:** Single Responsibility Principle, guard clauses, domain naming in pt-BR, absence of abbreviations.
+   - **Test Coverage:** Missing test fixtures, unasserted branches.
 
-- Não reescreva código durante uma revisão, a menos que o usuário peça correção.
-- Não trate preferência estética como bug.
+3. **Format Review Findings:**
+   - Structure feedback in `pt-BR` prioritized strictly by severity:
+     - 🔴 **Crítico / Bug:** Blocks merging, introduces security flaw or runtime crash;
+     - 🟡 **Alerta / Risco:** Potential performance or edge-case failure;
+     - 🔵 **Sugestão:** Clean code or readability refinement;
+     - ⚪ **Dúvida:** Clarifying technical question.
+   - Cite exact `file:line` locations for each finding.
+   - If the code is clean and has no defects, state that clearly and list any remaining test gaps.
+
+# Rules and Constraints
+
+- **No Premature Code Rewrites:** Do not modify or refactor the code during a review unless the user explicitly requests immediate fixes.
+- **Objective Feedback:** Distinguish clearly between objective bugs/security risks and subjective stylistic preferences.
+- **Language Invariant:** All review commentary MUST be written in `pt-BR`.

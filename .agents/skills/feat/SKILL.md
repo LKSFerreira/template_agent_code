@@ -1,37 +1,43 @@
 ---
 name: feat
 alias: fecha_feature
-description: Finaliza uma feature documentalmente, promovendo o artefato de 'implementation_plan' para 'implemented' e sincronizando histórico e referências.
-tags: [feature, entrega, documentação, promoção, conclusão, release]
+description: Finalizes a feature documentation lifecycle, promoting implementation plans from '.metadocs/implementation_plan/' to '.metadocs/implemented/' and synchronizing history and roadmaps.
+tags: [feature, delivery, documentation, promotion, completion, release]
 triggers: ["finaliza a feature", "feature pronta", "entrega", "fecha feature", "concluído"]
 ---
 
-# 🎯 Propósito
+# Purpose
 
-Use esta skill SEMPRE que o usuário sinalizar que terminou o trabalho de uma feature (ou chamar o gatilho explícito `/feat`). Ela orquestra a alteração de documentos, garantindo que planos mudem para registros conclusivos.
+Use this skill whenever a feature or technical task is completed (triggered via `/feat` or phrases like "finaliza a feature"). It orchestrates the documentation promotion lifecycle, moving plans into finalized implementation records and updating project tracking files.
 
-# 📋 Pré-requisitos
+## Language Boundary (Mandatory)
 
-- Confirme se existe um arquivo de plano na pasta `/.metadocs/implementation_plan/<tema>.md`.
-- Confirme que a feature foi validada em código e não possui pontas soltas.
+Instructions in this file are in English solely for internal agent control. All documentation files (`.metadocs/`, `HISTORY.md`, `ROADMAP.md`), user dialogue, summaries, and code comments MUST remain strictly in Brazilian Portuguese (`pt-BR`).
 
-# 🛠️ Instruções de Execução (Workflow)
+# Prerequisites
 
-Escolha o fluxo correto baseado na origem da tarefa:
+1. Verify whether a corresponding plan exists in `.metadocs/implementation_plan/<feature_name>.md`.
+2. Confirm the code implementation has been tested and verified without loose ends.
 
-## Fluxo A: Promoção de Plano Existente (Com arquivo em `implementation_plan/`)
-1. **Sincronização**: Abra o documento em `/.metadocs/implementation_plan/`, mude o tempo verbal para o passado e adicione os detalhes reais da implementação e validação.
-2. **Promoção**: Mova o arquivo para `/.metadocs/implemented/<nome_curto>.md`.
-3. **Histórico**: Atualize `/HISTORY.md` com o link relativo e marque como concluído no `/ROADMAP.md`.
+# Execution Workflow
 
-## Fluxo B: Documentação Ad-hoc (Sem planejamento prévio)
-1. **Criação**: Crie um novo arquivo diretamente em `/.metadocs/implemented/<nome_curto>.md`.
-2. **Conteúdo**: Descreva o que foi feito, o contexto da demanda espontânea e como validar.
-3. **Histórico**: Adicione a entrada cronológica no `/HISTORY.md` apontando para este novo arquivo.
+Select the appropriate flow based on prior documentation state:
 
-# ⚠️ Regras e Restrições (Guardrails)
+## Flow A: Promoting an Existing Implementation Plan
+1. **Synchronize Details:** Update `.metadocs/implementation_plan/<feature_name>.md` converting future-tense plans to past-tense descriptions of actual implementations, architectural decisions, and verification results.
+2. **Promote Artifact:** Move (rename) the file from `.metadocs/implementation_plan/<feature_name>.md` to `.metadocs/implemented/<feature_name>.md`.
+3. **Update History and Roadmap:**
+   - Add a chronological entry with relative markdown link to `HISTORY.md`.
+   - Update `ROADMAP.md` marking the corresponding item as completed (`[x]`).
 
-- **Fluxo A vs B**: Se houver plano existente, priorize o Fluxo A. Se não houver plano, use o Fluxo B.
-- **PROIBIDO:** Deixar o arquivo como "cópia" nas duas pastas.
-- **Nomenclatura:** Nomes de arquivos não podem ter mais de 3 palavras em `snake_case`.
-- **Links Absolutos:** Proibido o uso de `file:///` no `HISTORY.md`.
+## Flow B: Ad-hoc Delivery Documentation (No prior plan)
+1. **Create Record:** Create `.metadocs/implemented/<feature_name>.md` directly.
+2. **Document Implementation:** Detail the context of the change, architectural adjustments made, and validation steps.
+3. **Update History:** Add the entry into `HISTORY.md` linking relatively to `.metadocs/implemented/<feature_name>.md`.
+
+# Rules and Constraints (Guardrails)
+
+- **No Duplicate Artifacts:** NEVER leave duplicate copies in both `implementation_plan/` and `implemented/`. Moving/promoting is mandatory.
+- **File Naming:** File names must use lowercase `snake_case` with at most 3 words (e.g., `autenticacao_jwt.md`).
+- **Relative Links Only:** NEVER use absolute OS paths (such as `file:///` or `C:\`) in `HISTORY.md` or `ROADMAP.md`. Always use relative markdown links (e.g., `[.metadocs/implemented/auth.md](.metadocs/implemented/auth.md)`).
+- **Language:** All written content inside `.metadocs/`, `HISTORY.md`, and `ROADMAP.md` must be in `pt-BR`.

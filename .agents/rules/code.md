@@ -2,37 +2,41 @@
 trigger: always_on
 ---
 
-## Padrões de Código e Arquitetura
+## Code and Architecture Standards
 
-1. **Clean Code & Clean Architecture:**
-   - Funções pequenas e com responsabilidade única (SRP).
-   - Uso de _Guard Clauses_ para evitar aninhamentos profundos.
-   - O código deve ser focado em legibilidade e fácil manutenção.
+### Language Boundary (Mandatory)
 
-2. **Idioma e Nomenclatura:**
-   - Base do código em **Português (pt-BR)**.
-   - Exceções para inglês: padrões da indústria (`models/`, `api/`, `utils`), ações consolidadas (`commit`, `push`, `get`, `set`) ou quando o termo não tiver tradução boa ou ficar esquisito em português (ex: `endpoint`, `payload`).
-   - **Sem abreviações:** Proibido usar variáveis de uma ou duas letras (`p`, `u`, `l`, `evt`, `req`).
-   - Usar nomes expressivos e descritivos em tudo, incluindo parâmetros de lambdas e arrow functions (ex: `usuarios.map(usuario => ...)` e não `usuarios.map(u => ...)`).
+- English is used in this repository's agent instructions only. It MUST NOT change the language of project output.
+- Unless the user explicitly requests another language, agents MUST produce all natural-language output in Brazilian Portuguese (pt-BR), including responses, plans, summaries, documentation, code comments, error messages, and user-facing text.
+- Use Brazilian Portuguese for domain-specific code names. English is allowed only for established industry conventions (`models/`, `api/`, `utils`), conventional actions (`commit`, `push`, `get`, `set`), or technical terms whose Portuguese equivalent would be unclear or unnatural (for example, `endpoint` and `payload`).
 
-3. **Encoding e Acentuação:**
-   - **Encoding obrigatório:** UTF-8.
-   - Em documentação, comentários, textos visíveis ao usuário, mensagens de erro e qualquer conteúdo em pt-BR, preserve a acentuação nativa corretamente.
-   - É **proibido degradar** palavras em português para versões sem acento (`acao`, `configuracao`, `nao`, `revisao`, etc.) quando o arquivo suportar UTF-8 normalmente.
-   - A preferência genérica por ASCII só pode valer para identificadores estritamente técnicos ou trechos estruturais onde não haja perda semântica.
-   - Se o arquivo já estiver com acentuação correta, mantenha o padrão existente e não "normalize" para ASCII.
-   - **Fidelidade à autoria:** Correções de texto do usuário limitam-se a ortografia, pontuação e gramática. É proibido alterar o sentido original, desviar a intenção ou acrescentar invenções semânticas.
+1. **Clean Code and Clean Architecture:**
+   - Keep functions small and limited to one responsibility (SRP).
+   - Use _guard clauses_ to prevent deep nesting.
+   - Optimize code for readability and easy maintenance.
 
-4. **Foco em Produção e Manutenibilidade:**
-   - O código final deve priorizar **performance, segurança e legibilidade** estrutural.
-   - Comentários não devem ser didáticos (não explique "o que" o bloco faz, dê nomes expressivos aos métodos e variáveis).
-   - Comentários devem existir apenas para justificar decisões de arquitetura complexas e _trade-offs_ de negócio ("por que" foi feito assim).
-   - Manter o fluxo conciso, reduzindo blocos desnecessários sempre que o padrão Clean Code permitir.
+2. **Naming:**
+   - **No abbreviations:** Do not use one- or two-letter variable names (`p`, `u`, `l`, `evt`, `req`).
+   - Use expressive, descriptive names everywhere, including lambda and arrow-function parameters (for example, `usuarios.map(usuario => ...)`, not `usuarios.map(u => ...)`).
 
-5. **Tratamento de Erros:**
-   - Evitar falhas silenciosas (não engolir exceções).
-   - Escrever mensagens de erro claras que ajudem no debug.
+3. **Encoding and Diacritics:**
+   - **Required encoding:** UTF-8.
+   - Preserve native Portuguese diacritics in documentation, comments, user-facing text, error messages, and every other pt-BR text.
+   - **Never degrade** Portuguese words to unaccented forms (`acao`, `configuracao`, `nao`, `revisao`, and similar) when UTF-8 is normally supported.
+   - A generic preference for ASCII applies only to strictly technical identifiers or structural fragments where it causes no loss of meaning.
+   - When a file already uses correct diacritics, preserve that convention; do not normalize it to ASCII.
+   - **Authorial fidelity:** Limit corrections to user-authored text to spelling, punctuation, and grammar. Do not change its meaning, intent, or introduce semantic inventions.
 
-6. **Organização e Documentação:**
-   - Não manter código comentado ou morto no arquivo. Apague o que não for mais usado.
-   - Documentação específica por linguagem (tipagem, docstrings, comandos) deve seguir as regras definidas em `/.agents/rules/<linguagem>.md`.
+4. **Production and Maintainability:**
+   - Final code MUST prioritize structural **performance, security, and readability**.
+   - Do not write didactic comments that restate what a block does; use expressive method and variable names instead.
+   - Write comments only to justify complex architectural decisions and business _trade-offs_—the reason a choice was made.
+   - Keep control flow concise and remove unnecessary blocks whenever Clean Code principles allow it.
+
+5. **Error Handling:**
+   - Avoid silent failures; never swallow exceptions.
+   - Write clear error messages that support debugging, in pt-BR unless the user requests another language.
+
+6. **Organization and Documentation:**
+   - Do not keep commented-out or dead code in a file. Remove code that is no longer used.
+   - Language-specific documentation requirements (typing, docstrings, commands) MUST follow `/.agents/rules/<linguagem>.md`.
