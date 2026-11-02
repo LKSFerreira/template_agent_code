@@ -30,6 +30,8 @@ cd ~/Documents/GitHub/template_agent_code
 | Regras e skills comuns | ✅ | ✅ |
 | Decisões de arquitetura (ADR): regra e skill `/adr` | ✅ | — |
 | Regra de API HTTP (`api.md`) | ✅ | — |
+| Método de ensino (`ensino.md`), glossário e apostila | — | ✅ |
+| Banco de dados (`banco.md`), `python.md`, `git.md` trunk-based | ✅ | ✅ |
 
 ## O que é gerado
 
@@ -48,7 +50,7 @@ meu-projeto/
 │   ├── implementation_plan/          ← Planos ativos e a fila de implementação
 │   ├── implemented/                  ← Planos concluídos
 │   └── architecture_decision_record/ ← ADRs (só Negócio)
-├── dev.sh                            ← (só com Docker) sobe o ambiente
+├── dev.sh, .dev.env.example          ← (só com Docker) sobe o ambiente e documenta os ajustes
 └── .docker/                          ← (só com Docker) compose e Dockerfile
 ```
 
@@ -81,7 +83,7 @@ Com Docker escolhido, o projeto recebe o `dev.sh`:
 ./dev.sh exec <comando>     # executa um comando no serviço principal
 ```
 
-Ajustes por projeto (arquivos compose, serviço, URL, comando de seed) ficam em um `.dev.env`, sem editar o script. As variáveis estão documentadas no cabeçalho do `dev.sh`.
+Ajustes por projeto (arquivos compose, serviço, URL, comando de seed) ficam em um `.dev.env`, sem editar o script. Copie o `.dev.env.example` para `.dev.env` (arquivo local, não versionado) e descomente só o que precisar; todas as variáveis são opcionais e estão documentadas nos dois arquivos.
 
 ## Requisitos
 
@@ -132,7 +134,7 @@ template_agent_code/
     │   └── .gitignore, .editorconfig, .gitattributes
     └── contexto/           ← só o escolhido vai para o destino
         ├── negocio/        ← AGENTS.md, README.md e extras/ (ADR e api.md)
-        └── estudo/         ← AGENTS.md e README.md
+        └── estudo/         ← AGENTS.md, README.md e extras/ (ensino, glossário e apostila)
 ```
 
 ## Convenções

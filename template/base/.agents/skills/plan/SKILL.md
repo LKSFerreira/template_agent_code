@@ -106,7 +106,7 @@ Before writing the plan to disk:
 1. Get number, name, and queue position from `/organize-plans` (section "Create a new plan"): the file is `IP-NNNN_assunto.md` and the plan enters the queue in `.metadocs/implementation_plan/README.md`.
 2. Use `resources/plan_template.md` (copy the structure and fill with repository facts). Scale it to the size of the work (see the template).
 3. Minimum mandatory content: header with `status: proposto`, context and motivation, objectives and **non-objectives**, audited baseline, design decisions with justification, how to implement (files, steps, tests), delivery order, acceptance criteria, risks, open questions for the reviewer.
-4. When the project records ADRs (`.agents/rules/adr.md` exists), a decision with real alternatives and lasting consequence becomes an ADR and the plan links to it instead of repeating it.
+4. When the project records ADRs (the folder `.metadocs/architecture_decision_record/` exists), a decision with real alternatives and lasting consequence becomes an ADR and the plan links to it instead of repeating it.
 5. **Do not** promote to `implemented/` here; that is `/feat` after the code.
 6. Run `planos.py verificar` (see `/organize-plans`).
 

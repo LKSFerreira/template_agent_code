@@ -36,8 +36,9 @@ Read and obey `/.agents/rules/language.md` before taking action. This file uses 
 4. `/.agents/rules/metadocs.md`, when writing in `.metadocs/`
 5. `/.agents/rules/adr.md`, when recording an architecture or business decision
 6. `/.agents/rules/api.md`, when the project exposes or changes HTTP endpoints
-7. `/.agents/rules/docker.md`, when Docker is part of the project
-8. `/.agents/rules/<linguagem>.md`, according to `LINGUAGEM_PROJETO`
+7. `/.agents/rules/banco.md`, when the project uses a SQL database
+8. `/.agents/rules/docker.md`, when Docker is part of the project
+9. `/.agents/rules/<linguagem>.md`, according to `LINGUAGEM_PROJETO`
 
 ## Project Language
 
