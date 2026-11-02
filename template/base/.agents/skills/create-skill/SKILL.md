@@ -58,27 +58,27 @@ triggers: ["frase que o usuário diria", "outra frase", "comando"]
 - **`triggers`**: Natural language phrases the user would speak in `pt-BR`.
 
 ### Content Structure:
+Start from `.agents/templates/skills/_template/SKILL.md` and keep its section order:
+
 ```markdown
-# Purpose
-(High-level goal and operational trigger conditions)
-
-## Language Boundary (Mandatory)
-(Explicit clause mandating pt-BR for all user dialogue, generated code, comments, and outputs)
-
-# Prerequisites
-(Dependencies, configurations, or environment state required before execution)
-
-# Execution Workflow
-(Numbered, actionable, deterministic step-by-step instructions)
-
-# Rules and Constraints
-(Strict guardrails, safety gates, and anti-patterns)
+# Purpose                  ← goal, "Use when" and "Do not use when"
+## Language Boundary       ← pt-BR for all user-facing output
+# Prerequisites            ← tools and state required; ask when missing
+# Inputs                   ← what is needed, with default or "ask"
+# Execution Workflow       ← inspect, plan, execute, verify, report
+# Confirmation Gates       ← what requires user approval first
+# Rules and Constraints    ← Do / Do not / Safety / Determinism
+# Definition of Done       ← checklist that proves the skill finished
+# Error Handling           ← known failures and what to do
 ```
+
+Balance: keep every section short and specific to the skill. Delete a section only when it truly does not apply (for example, `Inputs` for a skill with no parameters); never leave placeholder text behind.
 
 ## 4. Review with User
 Present the draft to the user in `pt-BR` and verify:
-- Does this cover all intended use cases?
-- Are the instructions clear and guardrails sufficient?
+- Does this cover all intended use cases, and does "Do not use when" separate it from neighboring skills?
+- Do the Confirmation Gates cover every destructive or out-of-scope action the agent could take?
+- Can the Definition of Done be checked objectively?
 - Does any section require more or less granularity?
 
 ## 5. Finalize and Register
@@ -95,4 +95,5 @@ Present the draft to the user in `pt-BR` and verify:
 
 - **Directory Name:** Lowercase English, kebab-case (no spaces or special characters).
 - **File Placement:** `SKILL.md` must reside at the root of the skill folder.
-- **No Empty Skills:** A skill must contain at minimum Purpose, Language Boundary, and Execution Workflow.
+- **No Empty Skills:** A skill must contain at minimum Purpose (with "Do not use when"), Language Boundary, Execution Workflow, Confirmation Gates, and Rules and Constraints.
+- **No Placeholders:** Remove template text (`english_name`, `keyword-1`, `<...>`) and unused sample files before finishing.

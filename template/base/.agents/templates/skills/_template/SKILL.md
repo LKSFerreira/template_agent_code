@@ -1,50 +1,73 @@
 ---
 name: english_name
 alias: portuguese_alias
-description: Description of the advanced skill using scripts, examples, or resource templates for task execution.
+description: One sentence in English saying what the skill does and when to use it. Add "Do not use for ..." when a neighbor skill could be confused with it.
 tags: [keyword-1, keyword-2, keyword-3]
-triggers: ["phrase user would say in portuguese", "alternative trigger phrase", "direct command"]
+triggers: ["phrase the user would say in pt-BR", "alternative phrase", "/command"]
 ---
 
 # Purpose
 
-Explain the high-level objective and operational context of this complex skill.
+State the goal in one or two sentences and the situation that activates it.
+
+**Use when:** concrete situations where this skill applies.
+
+**Do not use when:** situations that look similar but belong to another skill or to a plain answer. Name the other skill when there is one.
 
 ## Language Boundary (Mandatory)
 
-Instructions in this file are in English solely for internal agent control. All user interaction, generated code, comments, docstrings, commit messages, PR descriptions, and project documentation MUST remain strictly in Brazilian Portuguese (pt-BR).
+Instructions in this file are in English solely for internal agent control. All user interaction, generated code, comments, commit messages, PR descriptions, and project documentation MUST remain strictly in Brazilian Portuguese (`pt-BR`).
 
-# Skill Directory Structure
+# Prerequisites
 
-Always adhere to the skill directory layout:
+- State required tools, files, and project state before starting.
+- If something is missing and cannot be inferred from the repository, ask the user in `pt-BR` instead of guessing.
 
-- `scripts/`: Executable utility scripts (PowerShell, Bash, Node, Python).
-- `examples/`: Reference implementations, sample code, or JSON payloads.
-- `resources/`: Static templates (HTML, Markdown, configuration snippets).
+# Inputs
+
+List what the skill needs from the user or the repository (target path, name, scope, stack). For each input that is missing, either state its default or say "ask".
 
 # Execution Workflow
 
-Follow this strict operational sequence:
+1. **Inspect before changing:** read the files the skill will touch and confirm the real state of the project.
+   - Run `scripts/setup_environment.sh` when the skill depends on it. If it fails, stop and report the root cause in `pt-BR`.
 
-1. **Environment and Setup:**
-   - Execute the setup script located at `scripts/setup_environment.sh` (or `.ps1`).
-   - If setup fails, abort execution and report the root cause to the user in `pt-BR`.
+2. **Plan the change:** state in one line what will be created or modified. For anything beyond the skill's own scope, stop and confirm with the user (see Confirmation Gates).
 
-2. **Processing:**
-   - Read the reference file in `examples/base_architecture.json` to understand the required schema.
-   - Apply user-requested modifications following the example pattern faithfully.
+3. **Execute:**
+   - Follow the schema in `examples/base_architecture.json` faithfully.
+   - Start from `resources/template.md` when generating a document.
+   - Prefer scripts in `scripts/` over free-form commands for anything that must be deterministic.
 
-3. **Generation and Finalization:**
-   - Use the base template from `resources/template.md`.
-   - Populate the template and save the artifact in the appropriate project location.
+4. **Verify:** run the checks that prove the result (tests, lint, build, validation script, or reading the generated file). Do not report success without evidence.
 
-# Error Handling and Troubleshooting
+5. **Report:** summarize in `pt-BR` what changed, which checks ran, and what remains open.
 
-- If step 1 fails with *Permission Denied*, execute `chmod +x` on the setup script.
-- If a required dependency is missing, output a clear diagnostic message guiding the user in `pt-BR`.
+# Confirmation Gates
+
+Stop and ask the user before:
+- Overwriting, deleting, or renaming existing files.
+- Changing anything outside the paths this skill owns.
+- Running commands that affect shared state (database, remote repositories, deployments, installed global tools).
+- Committing, pushing, or opening a Pull Request. Version control happens only when the user explicitly asks.
 
 # Rules and Constraints
 
-- **Language:** All user dialogue, generated code, comments, and documentation MUST be in `pt-BR`.
-- **Determinism:** Prefer modular utility scripts over ambiguous free-form text instructions.
-- **Safety:** Do not overwrite existing user configurations without explicit comparison and confirmation.
+- **Do:** keep every change inside the skill's scope; reuse existing project conventions; cite file paths relative to the repository root.
+- **Do not:** invent facts, paths, commands, or APIs that were not verified in the repository; leave placeholders (`TODO`, `<...>`) in the final output; widen the scope "while at it".
+- **Safety:** compare against the existing content before changing user configuration; keep secrets out of files and logs.
+- **Determinism:** the same input must lead to the same result. If a step depends on judgment, describe the criteria.
+
+# Definition of Done
+
+The skill is finished only when all of these hold:
+- [ ] The requested artifact exists in the right place and matches the schema or template.
+- [ ] The verification step ran and its result is reported.
+- [ ] No file outside the declared scope was changed.
+- [ ] The final report to the user is in `pt-BR` and lists open items, if any.
+
+# Error Handling
+
+- *Permission denied* on a script: run `chmod +x` on that script only, then retry once.
+- Missing dependency: report which one, how to install it, and stop. Do not install global tools without confirmation.
+- Unexpected state (file already exists, divergent content): stop, show the difference, and ask.
