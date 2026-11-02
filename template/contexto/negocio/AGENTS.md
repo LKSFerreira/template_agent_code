@@ -35,8 +35,9 @@ Read and obey `/.agents/rules/language.md` before taking action. This file uses 
 3. `/.agents/rules/git.md`
 4. `/.agents/rules/metadocs.md`, when writing in `.metadocs/`
 5. `/.agents/rules/adr.md`, when recording an architecture or business decision
-6. `/.agents/rules/docker.md`, when Docker is part of the project
-7. `/.agents/rules/<linguagem>.md`, according to `LINGUAGEM_PROJETO`
+6. `/.agents/rules/api.md`, when the project exposes or changes HTTP endpoints
+7. `/.agents/rules/docker.md`, when Docker is part of the project
+8. `/.agents/rules/<linguagem>.md`, according to `LINGUAGEM_PROJETO`
 
 ## Project Language
 
@@ -50,4 +51,4 @@ Mapping:
 
 ## Version Control
 
-Run commits, pushes, and Pull Requests only when the user explicitly requests them.
+Follow `/.agents/rules/git.md` (section Authorization): push, tag, and Pull Requests only on explicit request; commit without asking only for changes with no impact; everything else stays uncommitted for the user to review.

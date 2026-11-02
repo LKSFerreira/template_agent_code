@@ -49,4 +49,4 @@ Mapping:
 
 ## Version Control
 
-Run commits, pushes, and Pull Requests only when the user explicitly requests them.
+Follow `/.agents/rules/git.md` (section Authorization): push, tag, and Pull Requests only on explicit request; commit without asking only for changes with no impact; everything else stays uncommitted for the user to review.

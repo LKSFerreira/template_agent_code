@@ -126,7 +126,7 @@ During implementation (after approval):
 - Follow the order and decisions of the approved plan.
 - Material deviation → stop and realign (update the plan).
 - Validate with tests/lint suitable for the stack.
-- Commits, push, and PRs **only** when the user asks.
+- Version control follows `.agents/rules/git.md` (section Authorization); push and PRs only when the user asks.
 - When finished, guide or run `/feat` to promote the plan.
 
 ## Phase 6 - Related hygiene (when applicable)

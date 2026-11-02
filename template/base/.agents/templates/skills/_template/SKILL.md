@@ -49,7 +49,7 @@ Stop and ask the user before:
 - Overwriting, deleting, or renaming existing files.
 - Changing anything outside the paths this skill owns.
 - Running commands that affect shared state (database, remote repositories, deployments, installed global tools).
-- Committing, pushing, or opening a Pull Request. Version control happens only when the user explicitly asks.
+- Committing anything with impact, pushing, tagging, or opening a Pull Request, as defined in `.agents/rules/git.md` (section Authorization).
 
 # Rules and Constraints
 

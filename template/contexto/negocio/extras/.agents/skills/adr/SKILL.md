@@ -72,7 +72,7 @@ Fill the ADR from what was already said: context, decision, alternatives, conseq
 Ask the user before:
 - Marking an existing `vigente` ADR as `substituida` when the user did not say the new decision replaces it.
 - Changing the substance of an ADR already decided (create a new one that replaces it instead). Fixing typos and broken links does not need confirmation.
-- Committing or pushing. Version control happens only on explicit request.
+- Committing or pushing. ADRs have impact: they stay uncommitted until the user asks or allows (`.agents/rules/git.md`, section Authorization).
 
 Nothing else blocks: no approval before writing, no review round, no mandatory fields the user must supply.
 

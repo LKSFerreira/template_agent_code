@@ -21,7 +21,7 @@ Instructions in this file are in English solely for internal agent control. All 
 
 # Prerequisites
 
-1. **User Approval:** Require an explicit request or clear user approval before executing any commit.
+1. **Authorization:** follow `.agents/rules/git.md` (section Authorization): commit without asking only for changes with no impact; code, tests, scripts, rules, skills, and ADRs stay uncommitted until the user asks or allows.
 2. **Change Analysis:** Inspect `git status`, `git diff --stat`, `git diff`, and `git diff --cached` to accurately map every modified and untracked file.
 3. **Type and Emoji Classification:** Consult the Official Types Table below; strictly follow `resources/commit_template.md`.
 4. **Staging and Execution:**
@@ -97,9 +97,9 @@ Only the following exact combinations of emoji text code and type are permitted:
 | `:recycle:` | `refactor` | Code restructuring without behavior changes |
 | `:zap:` | `perf` | Performance improvements |
 | `:boom:` | `breaking` | Breaking changes |
-| `:lipstick:` | `feat` | UI/layout visual changes |
+| `:lipstick:` | `feat` | Visual UI/layout changes. For functionality without UI, use `:sparkles:` |
 | `:test_tube:` | `test` | Automated or manual test additions/modifications |
-| `:bulb:` | `docs` | Code comments or architectural explanations |
+| `:bulb:` | `docs` | A recorded idea, insight, or decision (such as an ADR). For ordinary documentation, use `:books:` |
 | `:card_file_box:` | `data` | Database migrations, schemas, seeds, data fixtures |
 | `:broom:` | `cleanup` | Dead code removal, lint/formatting cleanup |
 | `:wastebasket:` | `remove` | File or feature deletion |
@@ -110,3 +110,11 @@ Only the following exact combinations of emoji text code and type are permitted:
 - **Textual Emoji:** Use the exact text representation (e.g., `:bug:`), NEVER raw Unicode characters.
 - **Reference Quotes:** File names, functions, routes, and variables in the message description MUST be enclosed in backticks (\`name\`).
 - **Honest Descriptions:** Vague descriptions like "ajustes gerais", "correções", or "atualizações" are strictly forbidden.
+
+# Expected Conduct Example
+
+If the repository has changes to `PRD.md` and `README.md`, a new `.agents/skills/commit/SKILL.md`, and an edit to `src/server/bootstrap.ts`, do NOT create a single commit. Propose at least this split:
+
+- `docs` for the documentation;
+- `feat`, `fix`, or `refactor` for the code;
+- another commit for agent rules and automation, when they are not part of the same documentation objective.

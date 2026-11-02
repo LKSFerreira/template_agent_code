@@ -106,7 +106,7 @@ Stop and ask the user before:
 - Renaming plans in batch (the approved table is required).
 - Changing a plan's status to `homologado` (requires evidence listed in `evidencias`).
 - Deleting a plan. Plans are never deleted: what stopped being valid becomes `descontinuado` or `descartado`.
-- Committing or pushing. Version control follows `.agents/rules/git.md` and happens only on explicit request.
+- Committing anything with impact or pushing, as defined in `.agents/rules/git.md` (section Authorization).
 
 # Rules and Constraints
 
