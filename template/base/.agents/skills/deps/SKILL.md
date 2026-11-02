@@ -18,7 +18,7 @@ Instructions in this file are in English solely for internal agent control. All 
 
 1. Identify the project package manager by inspecting lockfiles or manifests:
    - Node.js: Check for `package-lock.json` (`npm`), `pnpm-lock.yaml` (`pnpm`), or `yarn.lock` (`yarn`).
-   - Python: Standard is `uv` (`pyproject.toml` / `uv.lock`); never fallback to manual pip unless explicitly configured.
+   - Python: `uv` when the project is configured for it (`pyproject.toml` / `uv.lock`); otherwise follow the existing manifest (`requirements.txt`, Poetry, etc.). Do not switch the project's package manager.
    - Java: Maven (`pom.xml` / `./mvnw`) or Gradle (`build.gradle` / `./gradlew`).
    - Go: `go.mod` / `go.sum`.
    - Rust: `Cargo.toml` / `Cargo.lock`.
@@ -30,12 +30,12 @@ Instructions in this file are in English solely for internal agent control. All 
    - If the project uses a Docker dev environment, run package manager commands inside the container via `bash dev.sh exec <command>` or within the active dev container to prevent host pollution.
 
 2. **Execute Package Modifications:**
-   - Use official CLI commands (e.g., `uv add <package>`, `npm install <package>`, `mvn dependency:resolve`).
+   - Use the project's official CLI commands (e.g., `uv add <package>` or `pip install` per the manifest, `npm install <package>`, `mvn dependency:resolve`).
    - NEVER manually edit lockfiles or manifest version pins unless resolving explicit merge conflicts.
 
 3. **Validate and Sync:**
    - Ensure lockfiles are updated and committed alongside manifests.
-   - Run a minimal build or test suite (`npm run build`, `uv run pytest`, `mvn test`) to ensure transitive dependencies are intact and cause no runtime collisions.
+   - Run a minimal build or test suite (`npm run build`, the Python test runner configured for the project, `mvn test`) to ensure transitive dependencies are intact and cause no runtime collisions.
 
 4. **Report Changes:**
    - Present a concise summary in `pt-BR` detailing added/updated packages, version changes, and validation status.

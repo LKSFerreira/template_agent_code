@@ -36,8 +36,13 @@ Instructions in this file are in English solely for internal agent control. All 
    - Cite exact `file:line` locations for each finding.
    - If the code is clean and has no defects, state that clearly and list any remaining test gaps.
 
+4. **Order the Output:**
+   - Findings first, ordered by severity.
+   - Questions and assumptions after the findings.
+   - A short summary only at the end.
+
 # Rules and Constraints
 
 - **No Premature Code Rewrites:** Do not modify or refactor the code during a review unless the user explicitly requests immediate fixes.
-- **Objective Feedback:** Distinguish clearly between objective bugs/security risks and subjective stylistic preferences.
+- **Objective Feedback:** Distinguish clearly between objective bugs/security risks and subjective stylistic preferences. Never treat an aesthetic preference as a bug.
 - **Language Invariant:** All review commentary MUST be written in `pt-BR`.

@@ -28,7 +28,7 @@ Instructions in this file are in English solely for internal agent control. All 
 
 3. **Execute Real Test Commands:**
    - Execute tests using real tool runners:
-     - Python: `uv run pytest`
+     - Python: `pytest` through the project's runner (`uv run pytest` when it uses uv)
      - Node: `npm test` / `npm run test:coverage`
      - Java: `mvn test` / `./gradlew test`
      - Go: `go test ./...`

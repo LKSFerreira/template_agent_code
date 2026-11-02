@@ -89,6 +89,7 @@ Present the draft to the user in `pt-BR` and verify:
 
 - Make instructions **actionable and procedural**, not vague notes.
 - Use utility scripts (`scripts/`) for deterministic formatting or validations to conserve agent token context.
+- A rule that can be checked mechanically should become a verification script, not only text. The model is `organize-plans` (`scripts/planos.py verificar`).
 - Keep instructions in **English** and all project-authored outputs/conversations in **pt-BR**.
 
 # Rules and Constraints
