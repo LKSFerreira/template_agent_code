@@ -33,7 +33,7 @@ Instructions in this file are in English solely for internal agent control. All 
      - Java: `mvn test` / `./gradlew test`
      - Go: `go test ./...`
      - Rust: `cargo test`
-   - In containerized projects, execute test runners inside the container via `bash exec.sh <test_command>`.
+   - In containerized projects, execute test runners inside the container via `bash dev.sh exec <test_command>`.
 
 4. **Analyze and Report Results:**
    - Summarize test pass/fail counts, execution duration, and code coverage in `pt-BR`.

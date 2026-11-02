@@ -364,10 +364,8 @@ copy_docker_files() {
 
     mkdir -p "$dest/.docker"
 
-    for item in dev.sh exec.sh; do
-        cp "$BASE_DIR/$DOCKER_TEMPLATES/$item" "$dest/$item"
-        echo -e "${GREEN}  Copiado:${NC} $item"
-    done
+    cp "$BASE_DIR/$DOCKER_TEMPLATES/dev.sh" "$dest/dev.sh"
+    echo -e "${GREEN}  Copiado:${NC} dev.sh"
 
     if [ "$DOCKER_STACK" != "postgres" ]; then
         local dockerfile

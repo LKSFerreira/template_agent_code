@@ -24,7 +24,7 @@ Quando habilitado no `init.sh`, o projeto já recebe `.docker/compose.yaml`, Doc
 
 ```bash
 bash dev.sh
-bash exec.sh <comando>
+bash dev.sh exec <comando>
 ```
 
 ## Documentação

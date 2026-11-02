@@ -27,7 +27,7 @@ Instructions in this file are in English solely for internal agent control. All 
 # Execution Workflow
 
 1. **Verify Execution Context:**
-   - If the project uses a Docker dev environment, run package manager commands inside the container via `bash exec.sh <command>` or within the active dev container to prevent host pollution.
+   - If the project uses a Docker dev environment, run package manager commands inside the container via `bash dev.sh exec <command>` or within the active dev container to prevent host pollution.
 
 2. **Execute Package Modifications:**
    - Use official CLI commands (e.g., `uv add <package>`, `npm install <package>`, `mvn dependency:resolve`).

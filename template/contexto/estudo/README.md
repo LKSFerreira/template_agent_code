@@ -24,7 +24,7 @@ Quando habilitado no `init.sh`, o estudo já recebe `.docker/compose.yaml`, Dock
 
 ```bash
 bash dev.sh
-bash exec.sh <comando>
+bash dev.sh exec <comando>
 ```
 
 ## Documentação
