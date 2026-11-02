@@ -42,3 +42,6 @@ Evidências que sustentam a decisão: testes, números, comparações, documenta
 ## 6. Quando revisitar
 
 - Condição objetiva que obriga a rever esta decisão.
+
+## 7. Diagrama quando solicitado
+- O usuário poderá solicitar diagramas, quando isso acontecer use o contexto e skill relacionadas.
