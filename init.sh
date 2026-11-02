@@ -16,7 +16,7 @@ BASE_DIR="$TEMPLATE_DIR/base"
 CONTEXT_DIR="$TEMPLATE_DIR/contexto"
 DOCKER_TEMPLATES=".agents/templates/.docker"
 
-CONTEXT="projeto"
+CONTEXT="negocio"
 USAR_DOCKER=false
 DOCKER_STACK="node"
 USAR_POSTGRES=false
@@ -31,13 +31,13 @@ show_header() {
 
 choose_context() {
     echo -e "\n${CYAN}Escolha o contexto de inicialização:${NC}"
-    echo -e "  ${YELLOW}1${NC} - Projeto (produção, arquitetura e qualidade)"
+    echo -e "  ${YELLOW}1${NC} - Negócio (produção, arquitetura e qualidade)"
     echo -e "  ${YELLOW}2${NC} - Estudo (aprendizado, didática e registro)"
     read -r -p "Opção [1]: " context_option
 
     case "$context_option" in
         2) CONTEXT="estudo" ;;
-        *) CONTEXT="projeto" ;;
+        *) CONTEXT="negocio" ;;
     esac
 
     echo -e "${GREEN}Contexto selecionado:${NC} ${YELLOW}$CONTEXT${NC}"
@@ -398,6 +398,11 @@ copy_context() {
 
     cp "$ctx_dir/README.md" "$dest/README.md"
     echo -e "${GREEN}  Configurado:${NC} README.md"
+
+    if [ -d "$ctx_dir/extras" ]; then
+        cp -r "$ctx_dir/extras/." "$dest/"
+        echo -e "${GREEN}  Configurado:${NC} extras do contexto $CONTEXT"
+    fi
 
 }
 

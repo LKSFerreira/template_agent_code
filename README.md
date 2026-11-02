@@ -12,7 +12,7 @@ mkdir meu-projeto && cd meu-projeto && git init
 cd ~/Documents/GitHub/template_agent_code
 ./init.sh
 # → Informe o caminho do meu-projeto/
-# → Escolha: projeto ou estudo
+# → Escolha: negócio ou estudo
 # → Escolha: com ou sem Docker
 
 # 3. Pronto. Abra no agente de sua preferência e trabalhe.
@@ -28,7 +28,7 @@ meu-projeto/
 ├── HISTORY.md                        ← Entregas concluídas
 ├── .agents/
 │   ├── rules/                        ← Regras de comportamento
-│   ├── skills/                       ← 18 skills executáveis
+│   ├── skills/                       ← 20 skills executáveis
 │   └── templates/                    ← Docker (se escolhido)
 ├── .metadocs/
 │   ├── implementation_plan/          ← Planos ativos
@@ -50,7 +50,7 @@ Ideia → cria em .metadocs/implementation_plan/ → trabalha → /feat move par
                                                      atualiza HISTORY.md + ROADMAP.md
 ```
 
-## Skills disponíveis (18)
+## Skills disponíveis (20)
 
 | Comando | Descrição |
 |---|---|
@@ -65,6 +65,9 @@ Ideia → cria em .metadocs/implementation_plan/ → trabalha → /feat move par
 | `/db` | Mudanças de banco |
 | `/env` | Variáveis de ambiente |
 | `/diag` | Diagnóstico de erros |
+| `/plan` | Planejar antes de codar (plano de implementação) |
+| `/organize-plans` | Numerar, nomear e ordenar os planos (`IP-NNNN` + fila) |
+| `/adr` | Registrar uma decisão (ADR). Só no contexto Negócio |
 | `/feat` | Finalizar feature |
 | `/front` | Frontend JS/TS |
 | `/create-skill` | Criar nova skill |
@@ -88,7 +91,7 @@ template_agent_code/
     │   ├── ROADMAP.md, HISTORY.md
     │   └── .gitignore, .editorconfig, .gitattributes
     └── contexto/           ← só o escolhido vai para o destino
-        ├── projeto/        ← AGENTS.md e README.md (Arquiteto + DevOps)
+        ├── negocio/        ← AGENTS.md, README.md e extras/ (ADR). Arquiteto + DevOps
         └── estudo/         ← AGENTS.md e README.md (Mentor + Professor)
 ```
 

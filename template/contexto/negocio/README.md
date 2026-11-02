@@ -1,6 +1,6 @@
-# Template de Projeto
+# Template de Projeto de Negócio
 
-Este ambiente foi inicializado a partir do template multiagente LKSFerreira no contexto **Projeto**.
+Este ambiente foi inicializado a partir do template multiagente LKSFerreira no contexto **Negócio**.
 
 ## Como trabalhar
 
@@ -33,3 +33,4 @@ bash dev.sh exec <comando>
 - `HISTORY.md`: registros cronológicos de entregas.
 - `.metadocs/implementation_plan/`: planos de implementação ativos.
 - `.metadocs/implemented/`: entregas concluídas e validadas.
+- `.metadocs/architecture_decision_record/`: decisões de arquitetura e de negócio (ADR). Regras em `.agents/rules/adr.md`; use `/adr` para registrar uma decisão.
