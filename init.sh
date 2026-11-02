@@ -365,7 +365,10 @@ copy_docker_files() {
     mkdir -p "$dest/.docker"
 
     cp "$BASE_DIR/$DOCKER_TEMPLATES/dev.sh" "$dest/dev.sh"
+    chmod +x "$dest/dev.sh"
     echo -e "${GREEN}  Copiado:${NC} dev.sh"
+    cp "$BASE_DIR/$DOCKER_TEMPLATES/.dev.env.example" "$dest/.dev.env.example"
+    echo -e "${GREEN}  Copiado:${NC} .dev.env.example (copie para .dev.env para ajustar o dev.sh)"
 
     if [ "$DOCKER_STACK" != "postgres" ]; then
         local dockerfile
@@ -387,6 +390,17 @@ copy_docker_files() {
         cp "$dest/.env.example" "$dest/.env"
     fi
     echo -e "${GREEN}  Configurado:${NC} .env.example e .env local"
+}
+
+# Remove do AGENTS.md a linha que cita docker.md e renumera a ordem de leitura.
+remove_docker_reference() {
+    local arquivo="$1"
+    [ -f "$arquivo" ] || return 0
+    awk '
+        /^[0-9]+\. `\/\.agents\/rules\/docker\.md`/ { next }
+        /^[0-9]+\. / { sub(/^[0-9]+\./, ++numero "."); print; next }
+        { numero = 0; print }
+    ' "$arquivo" > "$arquivo.tmp" && mv "$arquivo.tmp" "$arquivo"
 }
 
 copy_context() {
@@ -429,6 +443,7 @@ copy_files() {
         rm -f "$dest/.agents/rules/docker.md"
         rm -rf "$dest/.agents/skills/docker"
         rm -rf "$dest/$DOCKER_TEMPLATES"
+        remove_docker_reference "$dest/AGENTS.md"
     fi
 
     echo "---------------------------------------------------"

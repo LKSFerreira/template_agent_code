@@ -10,7 +10,7 @@
 #   --seed      executa o comando de carga inicial (DEV_SEED_COMMAND)
 #   --build     repassado ao `docker compose up` (reconstrói as imagens)
 #
-# Configuração opcional (variáveis de ambiente ou arquivo `.dev.env`):
+# Configuração opcional (variáveis de ambiente ou arquivo `.dev.env`; veja `.dev.env.example`):
 #   COMPOSE_PROJECT_NAME  nome do projeto Compose (padrão: nome da pasta)
 #   DEV_COMPOSE_FILES     arquivos compose, separados por espaço
 #                         (padrão: .docker/compose.yaml + .docker/compose.dev.yaml, se existir)

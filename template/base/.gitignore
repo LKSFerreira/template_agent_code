@@ -1,5 +1,6 @@
 # Generic ignores
 .env
+.dev.env
 *.log
 logs/
 
