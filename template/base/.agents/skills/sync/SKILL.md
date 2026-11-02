@@ -18,14 +18,13 @@ Instructions in this file are in English solely for internal agent control. All 
 
 ## 1. Mandatory Discovery Sequence
 Read and inspect:
-1. `AGENTS.md` (and active adapter)
+1. `AGENTS.md`
 2. `.agents/rules/language.md`
-3. `.agents/rules/workflow.md`
-4. `.agents/rules/code.md`
-5. `ROADMAP.md` (if present)
-6. `HISTORY.md` (if present)
-7. `README.md`
-8. Stack manifest (`package.json`, `pyproject.toml`, `go.mod`, `Cargo.toml`, `pom.xml`).
+3. `.agents/rules/code.md`
+4. `ROADMAP.md` (if present)
+5. `HISTORY.md` (if present)
+6. `README.md`
+7. Stack manifest (`package.json`, `pyproject.toml`, `go.mod`, `Cargo.toml`, `pom.xml`).
 
 ## 2. Reconcile and Audit
 - Cross-reference tasks listed in `ROADMAP.md` against actual repository code and `.metadocs/implemented/`.

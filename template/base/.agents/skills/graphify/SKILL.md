@@ -103,5 +103,5 @@ graphify . --update       # Incremental graph re-extraction
 
 - **Idempotency:** Always check `graphify --version` before attempting installation.
 - **Project Scope:** Always use `--project` so configuration files belong to the repository.
-- **Diff Safety:** Do not overwrite existing adapter files (`AGENTS.md`, `.agents/rules/`) without checking diffs.
+- **Diff Safety:** Do not overwrite existing agent files (`AGENTS.md`, `.agents/rules/`) without checking diffs.
 - **Explicit Version Control:** Suggest `git add` only; follow the `commit` skill upon explicit user request.

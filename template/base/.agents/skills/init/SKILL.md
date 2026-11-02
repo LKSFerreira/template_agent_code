@@ -8,7 +8,7 @@ triggers: ["inicia o projeto", "setup inicial", "configura o ambiente", "init", 
 
 # Purpose
 
-Standardize a new or uninitialized repository with rules, metadocs, adapters, and a `README.md` coherent with the detected technology stack.
+Standardize a new or uninitialized repository with rules, metadocs, `AGENTS.md`, and a `README.md` coherent with the detected technology stack.
 
 > Optional follow-up: After initialization, the `graphify` skill can be triggered to install and register the local knowledge graph across all harnesses and build the initial visual graph.
 
@@ -30,8 +30,7 @@ Detect the active technology stack following this priority order:
 
 ## 2. Scaffold Minimal Repository Structure
 If they do not already exist, create:
-- `AGENTS.md` (universal adapter)
-- `.agents/rules/workflow.md`
+- `AGENTS.md` (universal entry point)
 - `ROADMAP.md`
 - `HISTORY.md`
 - `.metadocs/implementation_plan/`
@@ -39,7 +38,7 @@ If they do not already exist, create:
 - `README.md` (in `pt-BR`)
 
 ## 3. Configure Project Language
-- Replace `> LINGUAGEM_PROJETO: <linguagem>` in adapters with the detected stack name.
+- Replace `> LINGUAGEM_PROJETO: <linguagem>` in `AGENTS.md` with the detected stack name.
 - Ensure `.agents/rules/<linguagem>.md` is referenced when matching rules exist.
 - If the language does not yet have a dedicated rule file, record this as a backlog item in `ROADMAP.md`.
 

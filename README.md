@@ -1,6 +1,6 @@
 # LKSFerreira - Template Multiagente
 
-Template universal para desenvolvimento assistido por IA. Funciona com **qualquer agente** (Copilot CLI, Gemini, Codex, Claude Code) sem reconfiguração.
+Template universal para desenvolvimento assistido por IA. Funciona com **qualquer agente** (Copilot, Gemini, Codex, Claude Code) via `AGENTS.md`, sem reconfiguração.
 
 ## Quick Start — Repositório Novo
 
@@ -22,10 +22,7 @@ cd ~/Documents/GitHub/template_agent_code
 
 ```
 meu-projeto/
-├── AGENTS.md                         ← Adapter: Copilot CLI / Codex
-├── CLAUDE.md                         ← Adapter: Claude Code
-├── GEMINI.md                         ← Adapter: Gemini / Antigravity IDE
-├── .github/copilot-instructions.md   ← Adapter: GitHub Copilot (editor)
+├── AGENTS.md                         ← Ponto de entrada universal
 ├── README.md
 ├── ROADMAP.md                        ← Planejamento
 ├── HISTORY.md                        ← Entregas concluídas
@@ -41,13 +38,7 @@ meu-projeto/
 
 ### Compatibilidade automática
 
-| Agente | Arquivo que lê | Ação necessária |
-|---|---|---|
-| GitHub Copilot CLI | `AGENTS.md` | Nenhuma |
-| Antigravity IDE (Gemini) | `GEMINI.md` | Nenhuma |
-| OpenAI Codex | `AGENTS.md` | Nenhuma |
-| Claude Code | `CLAUDE.md` | Nenhuma |
-| GitHub Copilot (editor) | `.github/copilot-instructions.md` | Nenhuma |
+O `AGENTS.md` é o padrão de mercado e é lido por Copilot, Codex, Gemini, Claude Code e demais agentes, sem configuração extra.
 
 Troque de agente a qualquer momento. Skills como `/commit`, `/sync`, `/pr` funcionam em qualquer plataforma.
 
@@ -84,21 +75,24 @@ Ideia → cria em .metadocs/implementation_plan/ → trabalha → /feat move par
 
 Não precisa decorar — o agente sabe qual skill usar pela intenção do que você pede.
 
-## Estrutura interna
+## Estrutura deste repositório
 
-- `.agents/rules/`: regras de comportamento, código, Git, Docker e linguagens.
-- `.agents/skills/`: 18 skills com `tags` e `triggers` para discovery automático.
-- `.agents/templates/contexto/`: adapters por contexto (projeto/estudo).
-- `.agents/templates/.docker/`: Dockerfiles para 13 stacks.
-- `.agents/templates/skills/`: templates para criar novas skills.
+```
+template_agent_code/
+├── README.md
+├── init.sh                 ← copia o template para o projeto de destino
+└── template/
+    ├── base/               ← copiado sempre, na íntegra, para a raiz do destino
+    │   ├── .agents/        ← rules/, skills/ e templates/ (.docker, skills/_template)
+    │   ├── .metadocs/
+    │   ├── ROADMAP.md, HISTORY.md
+    │   └── .gitignore, .editorconfig, .gitattributes
+    └── contexto/           ← só o escolhido vai para o destino
+        ├── projeto/        ← AGENTS.md e README.md (Arquiteto + DevOps)
+        └── estudo/         ← AGENTS.md e README.md (Mentor + Professor)
+```
 
-## Contextos
-
-- **Projeto**: Arquiteto de Software Sênior + DevOps. Foco em produção.
-- **Estudo**: Mentor Técnico + Professor. Foco em aprendizado.
-
-## Convenções
-
-- `.agents/` é a fonte de verdade. Adapters na raiz são gerados.
+- Este repositório não é para desenvolvimento: ele só mantém o template.
+- `AGENTS.md` é o único ponto de entrada para agentes e é gerado a partir de `template/contexto/`.
 - Diretórios e frontmatter em inglês. Conteúdo em pt-BR.
 - Commits, push e PRs só quando solicitados explicitamente.

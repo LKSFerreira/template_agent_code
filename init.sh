@@ -10,23 +10,11 @@ YELLOW='\033[1;33m'
 RED='\033[1;31m'
 NC='\033[0m'
 
-FILES_TO_COPY=(
-    ".agents"
-    ".editorconfig"
-    ".gitattributes"
-    ".gitignore"
-    ".metadocs"
-    ".vscode"
-    "AGENTS.md"
-    "README.md"
-    "ROADMAP.md"
-    "HISTORY.md"
-)
-
-FILES_DOCKER=(
-    "dev.sh"
-    "exec.sh"
-)
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+TEMPLATE_DIR="$SCRIPT_DIR/template"
+BASE_DIR="$TEMPLATE_DIR/base"
+CONTEXT_DIR="$TEMPLATE_DIR/contexto"
+DOCKER_TEMPLATES=".agents/templates/.docker"
 
 CONTEXT="projeto"
 USAR_DOCKER=false
@@ -376,61 +364,43 @@ copy_docker_files() {
 
     mkdir -p "$dest/.docker"
 
-    for item in "${FILES_DOCKER[@]}"; do
-        if [ -e "$item" ]; then
-            cp "$item" "$dest/"
-            echo -e "${GREEN}  Copiado:${NC} $item"
-        else
-            echo -e "${RED}  Ignorado:${NC} $item (não encontrado)"
-        fi
+    for item in dev.sh exec.sh; do
+        cp "$BASE_DIR/$DOCKER_TEMPLATES/$item" "$dest/$item"
+        echo -e "${GREEN}  Copiado:${NC} $item"
     done
 
     if [ "$DOCKER_STACK" != "postgres" ]; then
         local dockerfile
         dockerfile="$(dockerfile_for_stack "$DOCKER_STACK")"
-        cp ".agents/templates/.docker/$DOCKER_STACK/$dockerfile" "$dest/.docker/$dockerfile"
+        cp "$BASE_DIR/$DOCKER_TEMPLATES/$DOCKER_STACK/$dockerfile" "$dest/.docker/$dockerfile"
         echo -e "${GREEN}  Dockerfile:${NC} $dockerfile"
     fi
 
     if [ "$USAR_POSTGRES" = true ]; then
-        cp ".agents/templates/.docker/postgres/Dockerfile.postgres" "$dest/.docker/Dockerfile.postgres"
+        cp "$BASE_DIR/$DOCKER_TEMPLATES/postgres/Dockerfile.postgres" "$dest/.docker/Dockerfile.postgres"
         echo -e "${GREEN}  Dockerfile:${NC} Dockerfile.postgres"
     fi
 
     write_compose_file "$dest"
     echo -e "${GREEN}  Configurado:${NC} .docker/compose.yaml"
 
-    sed "s/app_db/${project_slug}_db/g" ".agents/templates/.docker/.env.example" > "$dest/.env.example"
+    sed "s/app_db/${project_slug}_db/g" "$BASE_DIR/$DOCKER_TEMPLATES/.env.example" > "$dest/.env.example"
     if [ ! -f "$dest/.env" ]; then
         cp "$dest/.env.example" "$dest/.env"
     fi
     echo -e "${GREEN}  Configurado:${NC} .env.example e .env local"
 }
 
-copy_adapters() {
+copy_context() {
     local dest="$1"
-    local ctx_dir=".agents/templates/contexto/$CONTEXT"
+    local ctx_dir="$CONTEXT_DIR/$CONTEXT"
 
     cp "$ctx_dir/AGENTS.md" "$dest/AGENTS.md"
-    echo -e "${GREEN}  Adapter:${NC} AGENTS.md (Copilot CLI / Codex)"
-
-    cp "$ctx_dir/CLAUDE.md" "$dest/CLAUDE.md"
-    echo -e "${GREEN}  Adapter:${NC} CLAUDE.md (Claude Code)"
-
-    cp "$ctx_dir/GEMINI.md" "$dest/GEMINI.md"
-    echo -e "${GREEN}  Adapter:${NC} GEMINI.md (Gemini / Antigravity)"
-
-    mkdir -p "$dest/.github"
-    cp "$ctx_dir/copilot-instructions.md" "$dest/.github/copilot-instructions.md"
-    echo -e "${GREEN}  Adapter:${NC} .github/copilot-instructions.md (Copilot editor)"
+    echo -e "${GREEN}  Configurado:${NC} AGENTS.md"
 
     cp "$ctx_dir/README.md" "$dest/README.md"
     echo -e "${GREEN}  Configurado:${NC} README.md"
 
-    cp "$ctx_dir/workflow.md" "$dest/.agents/rules/workflow.md"
-    echo -e "${GREEN}  Configurado:${NC} .agents/rules/workflow.md"
-
-    rm -rf "$dest/.agents/templates/contexto"
 }
 
 copy_files() {
@@ -442,21 +412,11 @@ copy_files() {
     echo -e "\n${CYAN}Iniciando cópia para:${NC} ${YELLOW}$dest${NC}"
     echo "---------------------------------------------------"
 
-    for item in "${FILES_TO_COPY[@]}"; do
-        if [ "$item" = "AGENTS.md" ] || [ "$item" = "README.md" ]; then
-            continue
-        fi
-
-        if [ -e "$item" ]; then
-            cp -r "$item" "$dest/"
-            echo -e "${GREEN}  Copiado:${NC} $item"
-        else
-            echo -e "${RED}  Ignorado:${NC} $item (não encontrado)"
-        fi
-    done
+    cp -r "$BASE_DIR/." "$dest/"
+    echo -e "${GREEN}  Copiado:${NC} template/base -> $dest"
 
     echo -e "${CYAN}Configurando contexto:${NC} ${YELLOW}$CONTEXT${NC}"
-    copy_adapters "$dest"
+    copy_context "$dest"
 
     if [ "$USAR_DOCKER" = true ]; then
         echo -e "${CYAN}Configurando Docker:${NC}"
@@ -465,7 +425,7 @@ copy_files() {
         echo -e "${CYAN}Removendo referências de Docker do destino...${NC}"
         rm -f "$dest/.agents/rules/docker.md"
         rm -rf "$dest/.agents/skills/docker"
-        rm -rf "$dest/.agents/templates/.docker"
+        rm -rf "$dest/$DOCKER_TEMPLATES"
     fi
 
     echo "---------------------------------------------------"

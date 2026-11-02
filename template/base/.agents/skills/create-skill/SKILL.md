@@ -35,8 +35,7 @@ skills/<english_name>/
 ```
 
 Reference templates:
-- `.agents/templates/skills/_template_simples/` → For instructional, rule-based skills.
-- `.agents/templates/skills/_template_avancado/` → For skills with scripts, templates, or multi-step execution pipelines.
+- `.agents/templates/skills/_template/` → Single base template. Keep only `SKILL.md` for instructional, rule-based skills; keep `scripts/`, `examples/`, and `resources/` when the skill needs scripts, templates, or multi-step execution pipelines.
 
 ## 3. Author `SKILL.md`
 
@@ -84,7 +83,7 @@ Present the draft to the user in `pt-BR` and verify:
 
 ## 5. Finalize and Register
 - Ensure `SKILL.md` does not exceed 500 lines. Move large reference datasets or templates into `resources/`.
-- Update adapter skill tables (`CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `AGENTS.md`) when applicable.
+- Update the skill table in `AGENTS.md` when applicable.
 
 # Best Practices
 

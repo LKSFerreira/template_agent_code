@@ -1,0 +1,10 @@
+# Generic ignores
+.env
+*.log
+logs/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
