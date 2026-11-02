@@ -39,7 +39,7 @@ substituido_por: null
 | `tipo` | Folder | Use |
 | --- | --- | --- |
 | `plano` | `implementation_plan/` or `implemented/` | What will be done and how. |
-| `decisao` | `architecture_decision_record/` | A decision already made (context, decision, consequences), numbered `ADR-NNNN`. Only in business projects. See `.agents/rules/adr.md`. |
+| `decisao` | `architecture_decision_record/` | A decision already made (context, decision, consequences), numbered `ADR-NNNN`. Only in business projects, which ship the ADR rule and the `/adr` skill. |
 
 Other types (audit, runbook, meeting record) may be added as new folders when a project needs them; keep the same header.
 

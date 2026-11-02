@@ -14,6 +14,16 @@ description: Version-control, commit, and pull-request rules.
 - Push, tag, and pull-request actions require an explicit user request.
 - Never revert changes that may have been made by the user without clear approval.
 
+## Branching and integration (trunk-based)
+
+- `main` is the integration branch and is always tested. A `git push` to `main` never deploys on its own.
+- Every change starts in a short-lived branch from `main`, named `type/short-description` (`feat/`, `fix/`, `refactor/`, `docs/`, `chore/`, `test/`), without a person's name.
+- Nothing enters `main` without the local gates green: lint and the full test suite. Exception: a branch whose `git diff --name-only main` contains **only** `.md` files skips the test suite.
+- If the project installs a `pre-push` hook that runs the gates, never bypass it (`--no-verify`).
+- Integrate with `git rebase main` followed by `git merge --ff-only`, keeping a linear history. Delete the branch after integrating.
+- To undo a delivery, revert on `main` with a new commit; never rewrite the shared history.
+- Projects that deploy through environment branches (for example, `homologacao` and `producao`) record that flow in an ADR and in this file, and let those branches receive only fast-forward merges from the previous stage.
+
 ## Commits
 
 - Keep commits atomic: each commit MUST represent one logical objective.

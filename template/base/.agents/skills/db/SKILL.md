@@ -41,6 +41,8 @@ Instructions in this file are in English solely for internal agent control. All 
 
 # Rules and Constraints (Safety Gates)
 
+- **Ordering:** text lists shown to people follow `.agents/rules/banco.md` (locale-aware collation).
+
 - **Data Safety:** NEVER run destructive SQL commands (`DROP TABLE`, `TRUNCATE`, `ALTER TABLE ... DROP COLUMN`) on production or non-test databases without explicit user confirmation.
 - **Transactions:** Always wrap manual data mutations in transactions (`BEGIN ... COMMIT / ROLLBACK`).
 - **Secrets:** NEVER hardcode credentials, passwords, or connection strings in migration scripts or repository files.

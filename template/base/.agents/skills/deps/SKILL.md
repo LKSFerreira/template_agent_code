@@ -44,4 +44,5 @@ Instructions in this file are in English solely for internal agent control. All 
 
 - **Host vs Container:** NEVER install packages directly on the host machine when the project has an active Docker dev container.
 - **Lockfile Integrity:** Never edit lockfiles manually; always let package managers generate them deterministically.
+- **Language Rules Prevail:** when `.agents/rules/<linguagem>.md` fixes the package manager for the language (for example, `uv` for Python), follow it.
 - **Scope Control:** Do not perform broad unrequested version upgrades (`major` bump) without explicit user authorization.
