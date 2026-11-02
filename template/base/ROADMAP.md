@@ -1,15 +1,27 @@
+---
+titulo: Roadmap
+atualizado_em: AAAA-MM-DD
+---
+
 # Roadmap
 
-Use este arquivo como fonte de verdade do andamento do projeto ou estudo.
+Fonte de verdade do andamento. Cada milestone tem um contexto (o porquê) e uma lista de tarefas. Ao concluir uma milestone, registre a entrega em `HISTORY.md` e mova o plano para `.metadocs/implemented/`.
 
-## Estado atual
+## Milestone 1 - Nome da milestone
 
-- [ ] Definir objetivo principal.
-- [ ] Identificar stack e comandos de validação.
-- [ ] Registrar primeira entrega planejada.
+**Contexto:** por que esta milestone existe, o problema que resolve e o resultado esperado.
 
-## Próximos passos
+**Pronto quando:** critério objetivo que indica que a milestone terminou.
 
-1. Descrever a primeira etapa concreta.
-2. Definir critérios de aceite.
-3. Atualizar este roadmap ao concluir ou mudar o plano.
+- [ ] Tarefa 1
+- [ ] Tarefa 2
+- [ ] Tarefa 3
+
+## Milestone 2 - Nome da milestone
+
+**Contexto:** ...
+
+**Pronto quando:** ...
+
+- [ ] Tarefa 1
+- [ ] Tarefa 2
