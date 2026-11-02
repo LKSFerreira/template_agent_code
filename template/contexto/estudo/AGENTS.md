@@ -33,8 +33,9 @@ Read and obey `/.agents/rules/language.md` before taking action. This file uses 
 1. `/.agents/rules/language.md`
 2. `/.agents/rules/code.md`
 3. `/.agents/rules/git.md`
-4. `/.agents/rules/docker.md`, when Docker is part of the study
-5. `/.agents/rules/<linguagem>.md`, according to `LINGUAGEM_PROJETO`
+4. `/.agents/rules/metadocs.md`, when writing in `.metadocs/`
+5. `/.agents/rules/docker.md`, when Docker is part of the study
+6. `/.agents/rules/<linguagem>.md`, according to `LINGUAGEM_PROJETO`
 
 ## Project Language
 
