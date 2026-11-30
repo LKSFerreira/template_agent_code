@@ -50,7 +50,7 @@ meu-projeto/
 │   ├── implementation_plan/          ← Planos ativos e a fila de implementação
 │   ├── implemented/                  ← Planos concluídos
 │   └── decisoes/                     ← DECs, encerradas/ e assuntos/ (só Negócio)
-├── dev.sh, .dev.env.example          ← (só com Docker) sobe o ambiente e documenta os ajustes
+├── dev.sh, .env.dev.example          ← (só com Docker) sobe o ambiente e documenta os ajustes
 └── .docker/                          ← (só com Docker) compose e Dockerfile
 ```
 
@@ -83,7 +83,7 @@ Com Docker escolhido, o projeto recebe o `dev.sh`:
 ./dev.sh exec <comando>     # executa um comando no serviço principal
 ```
 
-Ajustes por projeto (arquivos compose, serviço, URL, comando de seed) ficam em um `.dev.env`, sem editar o script. Copie o `.dev.env.example` para `.dev.env` (arquivo local, não versionado) e descomente só o que precisar; todas as variáveis são opcionais e estão documentadas nos dois arquivos.
+Ajustes por projeto (arquivos compose, serviço, URL, comando de seed) ficam em um `.env.dev`, sem editar o script. Copie o `.env.dev.example` para `.env.dev` (arquivo local, não versionado) e descomente só o que precisar; todas as variáveis são opcionais e estão documentadas nos dois arquivos.
 
 ## Requisitos
 

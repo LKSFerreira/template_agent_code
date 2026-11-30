@@ -367,8 +367,8 @@ copy_docker_files() {
     cp "$BASE_DIR/$DOCKER_TEMPLATES/dev.sh" "$dest/dev.sh"
     chmod +x "$dest/dev.sh"
     echo -e "${GREEN}  Copiado:${NC} dev.sh"
-    cp "$BASE_DIR/$DOCKER_TEMPLATES/.dev.env.example" "$dest/.dev.env.example"
-    echo -e "${GREEN}  Copiado:${NC} .dev.env.example (copie para .dev.env para ajustar o dev.sh)"
+    cp "$BASE_DIR/$DOCKER_TEMPLATES/.env.dev.example" "$dest/.env.dev.example"
+    echo -e "${GREEN}  Copiado:${NC} .env.dev.example (copie para .env.dev para ajustar o dev.sh)"
 
     if [ "$DOCKER_STACK" != "postgres" ]; then
         local dockerfile

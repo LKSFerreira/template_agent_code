@@ -37,7 +37,7 @@ Instructions in this file are in English solely for internal agent control. All 
    - NEVER commit `.env`; ensure `.env` is listed in `.gitignore`.
 
 4. **Verify Shell Scripts:**
-   - `dev.sh` (copied from `.agents/templates/.docker/dev.sh`) validates the compose config, starts the services with `up -d --wait`, shows status, and follows logs. Project-specific behavior (compose files, seed command, URL, log services) is set in `.dev.env`, never by editing the script. See the header of `dev.sh` for all variables.
+   - `dev.sh` (copied from `.agents/templates/.docker/dev.sh`) validates the compose config, starts the services with `up -d --wait`, shows status, and follows logs. Project-specific behavior (compose files, seed command, URL, log services) is set in `.env.dev`, never by editing the script. See the header of `dev.sh` for all variables.
    - `dev.sh exec <command>` runs commands inside the main service (`app` by default, `DEV_APP_SERVICE` to override). There is no separate `exec.sh`.
 
 5. **Validate Setup:**
@@ -52,7 +52,7 @@ bash dev.sh
 # Rebuild containers
 bash dev.sh --build
 
-# Start without following logs / apply initial data (needs DEV_SEED_COMMAND in .dev.env)
+# Start without following logs / apply initial data (needs DEV_SEED_COMMAND in .env.dev)
 bash dev.sh --no-logs
 bash dev.sh --seed
 

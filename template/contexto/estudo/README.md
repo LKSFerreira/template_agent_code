@@ -31,7 +31,7 @@ bash dev.sh
 bash dev.sh exec <comando>
 ```
 
-Ajustes do ambiente (arquivos compose, serviço, URL, comando de seed) ficam em um `.dev.env`: copie o `.dev.env.example` e descomente só o que precisar.
+Ajustes do ambiente (arquivos compose, serviço, URL, comando de seed) ficam em um `.env.dev`: copie o `.env.dev.example` e descomente só o que precisar.
 
 ## Documentação
 

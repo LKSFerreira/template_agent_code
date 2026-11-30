@@ -10,7 +10,7 @@
 #   --seed      executa o comando de carga inicial (DEV_SEED_COMMAND)
 #   --build     repassado ao `docker compose up` (reconstrói as imagens)
 #
-# Configuração opcional (variáveis de ambiente ou arquivo `.dev.env`; veja `.dev.env.example`):
+# Configuração opcional (variáveis de ambiente ou arquivo `.env.dev`; veja `.env.dev.example`):
 #   COMPOSE_PROJECT_NAME  nome do projeto Compose (padrão: nome da pasta)
 #   DEV_COMPOSE_FILES     arquivos compose, separados por espaço
 #                         (padrão: .docker/compose.yaml + .docker/compose.dev.yaml, se existir)
@@ -25,7 +25,7 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
 
-[[ -f .dev.env ]] && { set -a; source .dev.env; set +a; }
+[[ -f .env.dev ]] && { set -a; source .env.dev; set +a; }
 
 erro() { printf 'Erro: %s\n' "$*" >&2; exit 1; }
 
@@ -94,7 +94,7 @@ for argumento in "$@"; do
 done
 
 if [[ "$aplicar_seed" == true && -z "${DEV_SEED_COMMAND:-}" ]]; then
-    erro "--seed exige DEV_SEED_COMMAND (defina em .dev.env)."
+    erro "--seed exige DEV_SEED_COMMAND (defina em .env.dev)."
 fi
 
 # --- Execução ----------------------------------------------------------------
