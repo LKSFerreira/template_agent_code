@@ -10,8 +10,6 @@ triggers: ["inicia o projeto", "setup inicial", "configura o ambiente", "init", 
 
 Standardize a new or uninitialized repository with rules, metadocs, `AGENTS.md`, and a `README.md` coherent with the detected technology stack.
 
-> Optional follow-up: After initialization, the `graphify` skill can be triggered to install and register the local knowledge graph across all harnesses and build the initial visual graph.
-
 ## Language Boundary (Mandatory)
 
 Instructions in this file are in English solely for internal agent control. All user interaction, generated `README.md`, `ROADMAP.md`, `HISTORY.md`, explanations, and code comments MUST remain strictly in Brazilian Portuguese (`pt-BR`).
@@ -48,10 +46,6 @@ Present a summary in `pt-BR` detailing:
 - Created or preserved files;
 - Recommended next steps;
 - Assessment of whether Docker setup is needed.
-
-## 5. Optional Knowledge Graph Mapping (`graphify`)
-- Offer the user the option to execute the `graphify` skill to install and register the knowledge graph across all 5 harnesses (`claude`, `codex`, `kilo`, `copilot`, `antigravity`) with `--project` scope and generate the initial code graph.
-- Do NOT run graphify installation automatically without user confirmation.
 
 # Rules and Constraints
 
