@@ -15,7 +15,7 @@ Control instructions are in English; project documentation and user dialogue sta
 - In code, the prefix comes from a single constant (for example, `PREFIXO_API_V1` in the module that owns versioning). Do not write `/api/v1` literally in routers or generated links. Tests use the literal path, because they verify the public contract.
 - A contract test guarantees that no route escapes the prefix.
 
-**Why:** uniformity and predictability of the public contract, decided by the project owner. For the system, the version in a webhook path is irrelevant: the message contract belongs to the provider. Do not reopen this decision on technical arguments; if it must change, record the new decision as an ADR that replaces this rule.
+**Why:** uniformity and predictability of the public contract, decided by the project owner. For the system, the version in a webhook path is irrelevant: the message contract belongs to the provider. Do not reopen this decision on technical arguments; if it must change, record the new decision as a DEC that replaces this rule.
 
 ## 2. What changes inside a version
 
