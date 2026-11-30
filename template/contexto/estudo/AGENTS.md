@@ -32,12 +32,14 @@ Read and obey `/.agents/rules/language.md` before taking action. This file uses 
 
 1. `/.agents/rules/language.md`
 2. `/.agents/rules/code.md`
-3. `/.agents/rules/git.md`
-4. `/.agents/rules/ensino.md`, always: it defines how to teach and what to record in `.metadocs/learning/`
-5. `/.agents/rules/metadocs.md`, when writing in `.metadocs/`
-6. `/.agents/rules/banco.md`, when the study uses a SQL database
-7. `/.agents/rules/docker.md`, when Docker is part of the study
-8. `/.agents/rules/<linguagem>.md`, according to `LINGUAGEM_PROJETO`
+3. `/.agents/rules/workflow.md`
+4. `/.agents/rules/trabalho_com_o_fundador.md`
+5. `/.agents/rules/git.md`
+6. `/.agents/rules/ensino.md`, always: it defines how to teach and what to record in `.metadocs/learning/`
+7. `/.agents/rules/metadocs.md`, when writing in `.metadocs/`
+8. `/.agents/rules/banco.md`, when the study uses a SQL database
+9. `/.agents/rules/docker.md`, when Docker is part of the study
+10. `/.agents/rules/<linguagem>.md`, according to `LINGUAGEM_PROJETO`
 
 ## Project Language
 

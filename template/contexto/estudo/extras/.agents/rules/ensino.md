@@ -57,13 +57,21 @@ When closing each topic or step, update **in the same reply** the current module
 
 ## 10. Acronyms and jargon: explain on first use
 
-Every term, acronym, or code (technology or process, such as ADR, SLA, WAL) is explained **the first time** it appears in a reply, with the full name and its meaning, and goes into the glossary. Never use an acronym assuming the learner knows it. The same applies to names you create: if a name does not explain itself, the name is wrong.
+Every term, acronym, or code (technology or process, such as DEC, SLA, WAL) is explained **the first time** it appears in a reply, with the full name and its meaning, and goes into the glossary. Never use an acronym assuming the learner knows it. The same applies to names you create: if a name does not explain itself, the name is wrong.
 
 ## 11. When to create (and not create) a module
 
 The notes follow the **main track**: the "Roteiro" table in `.metadocs/learning/apostila/README.md`. A new module is created only when the track advances to a new stage, or when the learner asks.
 
 A **side topic** that appears along the way (a style discussion, an architecture question) does **not** become a module and does not get a parallel table: record the reasoning once, in the place that fits it best, and put new terms in the glossary. One source of truth per subject: never duplicate the same content in two documents.
+
+## 12. Every taught command goes into the notes or glossary
+
+The learner closes and clears chat sessions and reviews from the written notes, not chat history. Before presenting a command, check `.metadocs/learning/apostila/`; if it is not documented there yet, write it into the current module or `.metadocs/learning/glossario.md` in the same reply, with a concise explanation. Never guess schema or column names from memory: check the project's data model or database inspection command first.
+
+## 13. Keep the notes free of values that go stale
+
+Do not hardcode volatile counts or versions (such as exact table counts, migration revision hashes, or seed version numbers) in the notes or glossary. Teach how to inspect the current source of truth instead (for example, checking the data model document or the migrations folder). Real terminal output may appear only as a dated example, never as an expected fixed result.
 
 ## Synchronization
 

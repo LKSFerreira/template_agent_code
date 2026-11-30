@@ -12,13 +12,14 @@ Este ambiente foi inicializado a partir do template multiagente LKSFerreira no c
 ## Skills disponíveis
 
 - `/init`: detecta stack e prepara a documentação inicial.
-- `/sync`: sincroniza contexto e retoma o ponto de parada.
+- `/sync`: retoma o contexto do repositório e o ponto de parada.
+- `/plan`: planeja antes de praticar; o plano entra na fila de implementação.
+- `/executar`: executa um plano aprovado, uma parte por vez, com evidências.
+- `/organize-plans`: numera (`IP-NNNN`), nomeia, ordena e verifica os planos.
+- `/feat`: registra uma conclusão ou experimento validado e promove o plano.
 - `/docker`: ajusta ou reconstrói a infraestrutura Docker.
 - `/commit`: prepara commits pequenos e rastreáveis.
 - `/pr`: gera texto de PR com resumo didático do aprendizado.
-- `/feat`: registra uma conclusão ou experimento validado e promove o plano.
-- `/plan`: planeja antes de praticar; o plano entra na fila de implementação.
-- `/organize-plans`: numera (`IP-NNNN`), nomeia e ordena os planos.
 - `/diagram`: gera diagramas Mermaid em padrão executivo.
 
 ## Docker
