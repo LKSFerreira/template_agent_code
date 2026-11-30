@@ -2,6 +2,7 @@
 titulo: {{título curto do plano}}
 tipo: plano
 status: proposto
+nivel_de_dificuldade: {{facil | medio | dificil | extremo}}
 criado_em: {{AAAA-MM-DD}}
 atualizado_em: {{AAAA-MM-DD}}
 implementado_em: null
@@ -22,7 +23,7 @@ Instruções para o agente (remova este comentário do resultado):
   - Médio: seções 1 a 7 e 9.
   - Grande ou arriscado: todas as seções.
   Seção que não se aplica ao tamanho escolhido é omitida; seção mantida sem conteúdo diz "Não se aplica" e o motivo.
-- Decisão com alternativas reais e consequência duradoura vira ADR (se o projeto usa ADR) e a seção 4 só aponta para ela.
+- Decisão com alternativas reais e consequência duradoura vira DEC (se o projeto usa .metadocs/decisoes/) via /decisao após aprovação, e a seção 4 cita o número DEC-NNNN.
 - Não implemente nada: este documento só planeja e aguarda aprovação.
 -->
 
@@ -30,6 +31,7 @@ Instruções para o agente (remova este comentário do resultado):
 
 **Origem:** {{conversa, ROADMAP, incidente ou /sync}}
 **Revisor:** {{nome}} (aprovação explícita antes de codificar)
+**Dificuldade:** {{Fácil | Médio | Difícil | Extremo}}. {{motivo em uma ou duas frases; critérios na skill organize-plans, regra 6}}
 
 ## 1. Contexto e motivação
 
@@ -41,7 +43,7 @@ Instruções para o agente (remova este comentário do resultado):
 
 | Entrega | Resultado mensurável |
 | --- | --- |
-| {{Etapa 1: assunto}} | {{como saber que ficou pronta}} |
+| {{Parte 1: assunto}} | {{como saber que ficou pronta}} |
 
 ### Não-objetivos
 
@@ -68,7 +70,7 @@ Lacunas entre o que o checklist ou a documentação afirmam e o que o código te
 
 ## 5. Como implementar
 
-### Etapa 1: {{assunto}}
+### Parte 1: {{assunto}}
 
 | Arquivo | Mudança |
 | --- | --- |
@@ -82,7 +84,7 @@ Lacunas entre o que o checklist ou a documentação afirmam e o que o código te
 
 ## 6. Ordem de entrega
 
-{{Ordem das etapas e a razão (dependência ou risco). Commits lógicos sugeridos só são executados sob pedido.}}
+{{Ordem das partes e a razão (dependência ou risco). Commits lógicos sugeridos só são executados sob pedido.}}
 
 ## 7. Critérios de aceite
 
@@ -105,9 +107,9 @@ Lacunas entre o que o checklist ou a documentação afirmam e o que o código te
 ## 10. Depois da aprovação
 
 1. Incorporar as correções do revisor neste arquivo e atualizar `status` e `atualizado_em`.
-2. Implementar **somente** o escopo aprovado, na ordem acordada.
+2. Executar via `/executar`, uma parte por vez, somente no escopo aprovado.
 3. Validar com testes e lint da stack.
-4. Commit e push só se pedido.
+4. Commit e push só com autorização.
 5. `/feat` para promover este plano a `.metadocs/implemented/`.
 
 ---

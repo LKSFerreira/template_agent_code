@@ -1,161 +1,112 @@
 ---
 name: plan
 alias: planeja
-description: Analyzes technical debts or a work package, prioritizes what makes sense now, drives the dialogue in small doses, and writes the implementation plan to `.metadocs/implementation_plan/` for human review before any coding. Use with /plan, "plano de implementação", "analisa as dívidas", "o que faz sentido implementar agora". Do not use for a concrete error (/diag), a diff review (/review), or closing a finished feature (/feat).
-tags: [plano, planejamento, dívida técnica, priorização, metadocs, review-gate, implementação]
-triggers: ["/plan", "plano de implementação", "plano de ação", "faz o plano", "analisa as dívidas", "dívidas técnicas", "o que faz sentido agora", "planeja antes de codar", "implementation plan"]
+description: Writes or audits a complete implementation plan validated against the real codebase, with closed scope, ripple effects, difficulty level, and verifiable acceptance criteria, saving it to `.metadocs/implementation_plan/` for user approval before any coding. Also handles technical-debt triage when deciding what makes sense now. Resumes context first via `/sync`. Use with /plan, "plano de implementação", "plano de ação", "revisa o plano", "analisa as dívidas", "o que faz sentido agora". Do not use to execute an approved plan (/executar), close a feature (/feat), debug an error (/diag), or review finished diffs (/review).
+tags: [plano, planejamento, revisão, dívida técnica, priorização, metadocs, aprovação]
+triggers: ["/plan", "plano de implementação", "plano de ação", "faz o plano", "revisa o plano", "planeja a etapa", "analisa as dívidas", "dívidas técnicas", "o que faz sentido agora", "planeja antes de codar"]
 ---
 
 # Purpose
 
-Act as a Tech Lead. This skill formalizes the flow:
+Act as a Senior Software Architect. Deliver a plan that is **executable end-to-end without ambiguity**: whoever executes it should not have to guess decisions the plan could have settled, and every premise must be verified against the real code.
 
-1. **Understand** what is open (debts, backlog, or a requested theme).
-2. **Prioritize** what makes sense **now** (product moment is not the full checklist).
-3. **Dialogue** without overloading (small doses, a few direction questions).
-4. **Write the plan** in `.metadocs/implementation_plan/` with what / why / how / decisions.
-5. **Stop** for human review. **Code only after explicit approval.**
+**"Plano de ação" and "plano de implementação" mean the same thing:** always deliver the **complete** plan at once (steps, tests, acceptance criteria). Never create a scope-only draft to detail later.
 
-"Plano de ação" and "plano de implementação" mean the same thing. When either is requested, deliver the **complete** plan at once (steps, tests, acceptance criteria). Never create a file with scope only to detail later: it adds a review round without value.
+**Use when:** creating a new plan, reviewing/auditing an existing plan, planning a stage of a multi-stage plan, or triaging technical debts.
 
-The cycle closes with `/feat` when the implementation is done.
+**Do not use when:** executing an approved plan (`/executar`), closing a feature (`/feat`), diagnosing an error (`/diag`), reviewing written code (`/review`), or only numbering/reordering plans (`/organizar-planos`, which this skill calls).
 
-**Use when:** the user asks for a plan, wants to prioritize debts or backlog, or is about to start a change large enough to need a decision before coding.
-
-**Do not use when:**
-
-| Situation | Skill |
-|:---|:---|
-| Check-up of repo/roadmap state, without a delivery plan | `/sync` |
-| Concrete error → cause → targeted fix | `/diag` |
-| Review of code already written | `/review` |
-| Closing a finished feature and promoting the plan | `/feat` |
-| Planning or running tests for a change | `/tests` |
-| Number, name, or queue of a plan | `/organize-plans` |
+**Analysis and documentation only:** do not edit application code, config, or tests during planning. Only create/update the plan file, the queue, and (if applicable) the stage link in the parent multi-stage plan.
 
 ## Language Boundary (Mandatory)
 
-Instructions in this file are in English solely for internal agent control. All user dialogue and the plan itself MUST remain strictly in Brazilian Portuguese (`pt-BR`), UTF-8, with links relative to the repository root.
-
-# Prerequisites
-
-- A repository with `.metadocs/`; create `implementation_plan/` if missing.
-- Preferably `ROADMAP.md` and `HISTORY.md`.
-- The user does not need to repeat the flow: `/plan` or an equivalent phrase is enough.
+Instructions in this file are in English solely for internal agent control. All user dialogue and the plan itself MUST remain strictly in Brazilian Portuguese (`pt-BR`), UTF-8, without em-dashes, and with paths relative to the repository root.
 
 # Execution Workflow
 
-## Phase 0 - Classify the request
+```
+- [ ] 1. Resume context (skill sync)
+- [ ] 2. Classify the request
+- [ ] 3. Discovery in code and docs
+- [ ] 4. Group blocking questions into one turn
+- [ ] 5. Write or audit the plan
+- [ ] 6. Completeness check
+- [ ] 7. Report and approval gate
+```
 
-Classify internally. **Never expose labels like "mode A/B/C"** to the user; speak in natural language.
+## 1. Resume context
+Follow `.agents/skills/sync/` first: read the queue/progress dashboard, `git log` since the last recorded date, and any existing part logs. Treat pasted summaries from earlier chats as leads, not facts.
 
-| Request type (internal) | What the user usually says | What to deliver |
-|:---|:---|:---|
-| **Triage** | "dívidas técnicas", "o que faz sentido agora" | Prioritization dialogue; plan file **only if asked** |
-| **Package** | "planeja esses 4 itens", an already chosen list | Complete plan in `.metadocs/implementation_plan/` |
-| **Single theme** | "planeja a autenticação" | Focused plan on that theme only |
-| **Conversation only** | "vamos discutir", "ainda sem plano" | Prioritization and trade-offs; **do not** write a `.md` until asked |
+## 2. Classify the request
+Classify internally; speak to the user in natural language without internal mode labels.
 
-If ambiguous, ask **one** natural-language question, for example: *Quer só discutir prioridade, um plano de um tema, ou um plano do pacote inteiro?*
+| Request | Deliverable |
+| --- | --- |
+| New plan (theme or stage of a multi-stage plan) | Complete plan file in `.metadocs/implementation_plan/` |
+| Review an existing plan | Updated plan file + findings table |
+| Triage ("dívidas técnicas", "o que faz sentido agora") | Prioritization dialogue (section 8); plan file only if asked |
+| Discussion only ("vamos discutir") | Trade-offs without creating a `.md` file |
 
-## Phase 1 - Discovery (mandatory before giving opinions)
+If ambiguous, ask **one** natural question: *Quer só discutir prioridade, um plano de um tema, ou um plano do pacote inteiro?*
 
-1. Read the sources of progress: `ROADMAP.md`, `HISTORY.md`, `.metadocs/implementation_plan/README.md` (the queue), and any technical summary in `.metadocs/`.
-2. Cross-check with the **real code** (do not trust the checklist alone): cited paths, env, tests, Docker files when relevant.
-3. Separate items by **nature** (mandatory in triage):
+## 3. Discovery (verify in the codebase)
+Never assume paths, symbols, signatures, or contracts from memory: verify and cite as `file:line`.
 
-| Nature | Examples | Treatment |
-|:---|:---|:---|
-| Phase feature | new module, new screen | Defer to the roadmap phase |
-| Production hardening | secrets, rate limit, backups | Only if the risk materializes **now** |
-| Quality / UX | alerts, light timeouts | Optional if a demo or field use is imminent |
-| Already done in code | features present but still listed as open | **Mark as done** in docs; do not reimplement |
-| Operations (not code) | running a matrix, archiving folders | Outside the feature plan |
+1. **Rules:** check `AGENTS.md` for applicable conditional rules (`banco.md`, `api.md`, `docker.md`, `decisoes.md`, `<linguagem>.md`).
+2. **Decisions (when `.metadocs/decisoes/` exists):** read `.metadocs/decisoes/assuntos/<assunto>.md` for relevant subjects. Valid decisions shape the plan; expose any contradiction with evidence before writing.
+3. **Real code:** inspect target files, contracts, routes, database schema, tests, and fixtures.
+4. **Parent stage (when applicable):** start from the multi-stage plan's stage definition.
 
-Flag outdated docs (stale) versus real debt.
+## 4. Blocking questions
+Group into one message at the start anything left open that requires a user decision (business rule, contract, uncovered architecture). Ask in terms of what the user sees, with one concrete example, options with pros/cons, and your recommendation first (`.agents/rules/trabalho_com_o_fundador.md`). Reasonable technical defaults belong inside the plan with justification, not as questions. Non-blocking questions go to "Perguntas abertas para o revisor" with a proposed default.
 
-## Phase 2 - Prioritization dialogue (anti-overload)
+## 5. Write or audit
+**New plan:** get number, name, difficulty, and queue position via `.agents/skills/organize-plans/` (section "Create a new plan"); follow `resources/plan_template.md`. If it is a stage of a multi-stage plan, link the parent plan in `relacionados` and update the stage row in the parent's `## Progresso` table.
 
-- Prefer **short tables** and recommendations in 1-3 sentences.
-- Offer **options**, not 20 equal items.
-- Map **risk × moment** (high value now versus deferring consciously).
-- End with **direction questions** (at most 3-5), not a monologue.
-- If the user says it was too much: **reduce**, one theme per message.
+Every plan MUST cover:
+- **Closed scope:** exact deliverables and explicit out-of-scope list with reasons.
+- **Preconditions & baseline:** what must pass before starting and exact commands to capture baseline.
+- **Real codebase mapping:** exact paths to create, edit, or move, plus impact on contracts, API, schema, and callers.
+- **Ripple effects:** menu numbering, text checked by tests, generated artifacts (OpenAPI/types, indexes), shared test fixtures.
+- **Data premises:** for every rule that filters, counts, or locks records, verify exact query criteria (dates, statuses, exclusions) in the code.
+- **Technical design & parts:** sequential parts, each leaving tests green, reusing existing helpers without leaving subjective naming/default choices to the executor.
+- **User-facing texts:** spell out exact texts/screens literally when applicable.
+- **Verification:** unit, integration, and E2E checks with exact commands (following `.agents/rules/workflow.md`).
+- **Auditable acceptance criteria:** success condition and concrete proof for each criterion.
+- **Risks & governance:** side effects, rollback strategy, human confirmation gates.
+- **Design decisions:** numbered (`D1`, `D2`...) with choice, reason, and rejected alternatives; in business projects using DEC, promote lasting decisions via `/decisao` after approval.
+- **Difficulty level:** `nivel_de_dificuldade` (`facil`, `medio`, `dificil`, `extremo`) in header, justification below title, and matching label in the queue (`organize-plans`, rule 6).
 
-"Do now" criteria:
+**Auditing an existing plan:** check every premise, file path, symbol, and rule against the current codebase; remove vagueness, contradictions, scope creep, over-engineering, and subjective criteria; fix directly in the file (or list blockers if only a review list was requested).
 
-1. Real risk in the current environment.
-2. Unblocks a demo/field use or avoids a cheap deployment trap.
-3. Low effort and little coupling with the next product phase.
-4. Does not take the priority phase's time without the user's conscious decision.
+## 6. Completeness check
+Verify before declaring ready: scope, preconditions, file impact, ripple effects, tests, verifiable criteria, risks, and adherence to `AGENTS.md`. A plan with unverified codebase premises or unmeasurable criteria is **not ready**. Run `python .agents/skills/organize-plans/scripts/planos.py verificar` (`ok`).
 
-Do not implement code in this phase.
+## 7. Report and approval gate
+Present in `pt-BR`:
+1. Status (`pronto para execução` or `bloqueado por pendências`) and plan path.
+2. Summary in plain business/user terms so the user can approve without reading the entire file.
+3. Key decisions (or findings table if auditing: severity, section, `file:line`, fix applied).
+4. Completeness check summary and open questions with defaults.
 
-## Phase 3 - Lock the scope
-
-Before writing the plan to disk:
-
-1. Confirm with the user the **package**, always named by subject (never by letter-and-number codes).
-2. List the **explicit out-of-scope** items.
-3. Only then create or update the plan file.
-
-"Just mark X as done in the ROADMAP" is **documentation hygiene**: do it without a full plan.
-
-## Phase 4 - Write the plan
-
-1. Get number, name, and queue position from `/organize-plans` (section "Create a new plan"): the file is `IP-NNNN_assunto.md` and the plan enters the queue in `.metadocs/implementation_plan/README.md`.
-2. Use `resources/plan_template.md` (copy the structure and fill with repository facts). Scale it to the size of the work (see the template).
-3. Minimum mandatory content: header with `status: proposto`, context and motivation, objectives and **non-objectives**, audited baseline, design decisions with justification, how to implement (files, steps, tests), delivery order, acceptance criteria, risks, open questions for the reviewer.
-4. When the project records ADRs (the folder `.metadocs/architecture_decision_record/` exists), a decision with real alternatives and lasting consequence becomes an ADR and the plan links to it instead of repeating it.
-5. **Do not** promote to `implemented/` here; that is `/feat` after the code.
-6. Run `planos.py verificar` (see `/organize-plans`).
-
-When finished, tell the user the **path** and a 5-10 line summary. State clearly: *plano pronto para revisão; sem implementação até aprovação.*
-
-## Phase 5 - Approval gate (critical)
+End clearly with: *plano pronto para revisão; nada é implementado até aprovação.*
 
 | User signal | Action |
-|:---|:---|
-| Corrects the plan / "muda a decisão D2" | Edit the plan `.md`; **still no code** (except an explicit hotfix) |
-| "Aprovado" / "pode implementar" / "executa o plano" | Update `status` to `aprovado`/`em_execucao` and implement only the **approved scope** |
-| "Aprovado só a etapa 1 e 3" | Implement that cut; update the plan with the effective scope |
+| --- | --- |
+| Requests edits to the plan | Edit the plan `.md`; still no code |
+| "Aprovado" / "pode executar" | Execution runs via `/executar` |
 | Silence | Do not assume approval |
 
-During implementation (after approval):
-
-- Follow the order and decisions of the approved plan.
-- Material deviation → stop and realign (update the plan).
-- Validate with tests/lint suitable for the stack.
-- Version control follows `.agents/rules/git.md` (section Authorization); push and PRs only when the user asks.
-- When finished, guide or run `/feat` to promote the plan.
-
-## Phase 6 - Related hygiene (when applicable)
-
-- Mark as done (`[x]`) in `ROADMAP.md` the tasks **proven** done in the code.
-- Do not invent progress.
-- Do not widen the scope "while at it" without a request.
-
-# Confirmation Gates
-
-Stop and ask the user before:
-- Writing a plan file when the request was triage or conversation only.
-- Implementing anything: approval must be explicit.
-- Changing the order of the queue in a way that moves an already approved plan.
-- Committing, pushing, or opening a Pull Request.
+## 8. Technical-debt triage
+1. Read `ROADMAP.md`, `HISTORY.md`, the queue, and real code.
+2. Classify by nature: phase feature (defer), production hardening (only if risk is active now), UX/quality polish (optional), already done in code (mark done in docs), operations (outside code plan).
+3. Keep dialogue in small doses: short tables, 1-3 sentence recommendations, 3-5 direction questions max.
 
 # Rules and Constraints
 
-1. **FORBIDDEN** to implement the planned package **before** explicit approval (except a punctual hotfix the user asks for).
-2. **FORBIDDEN** to treat every open debt as "do now".
-3. **FORBIDDEN** a generic plan without a baseline in the code (or without declaring what was not audited).
-4. **ALWAYS** separate: phase feature × production × UX × stale docs × operations.
-5. **ALWAYS** list out-of-scope items and acceptance criteria.
-6. **NEVER** copy the plan to `implemented/` without `/feat`, code, and validation.
-7. Keep the dialogue **in small doses** when the theme is large: triage → choice → plan.
-
-# Definition of Done
-
-- [ ] The plan file exists with a valid header, complete content, and queue position.
-- [ ] `planos.py verificar` prints `ok`.
-- [ ] Out-of-scope items and acceptance criteria are listed.
-- [ ] The user was told the path and the summary, and no code was written before approval.
+- **FORBIDDEN** to implement before explicit approval.
+- **FORBIDDEN** to write a plan without verifying premises against the real codebase.
+- **FORBIDDEN** to silently drop approved scope ("only part X"): adjust order only.
+- **ALWAYS** keep plans in `pt-BR`, UTF-8, without em-dashes, with relative links.
+- **NEVER** move to `implemented/` during planning; `/feat` does that after execution.
+- Committing the plan requires user authorization if it contains unapproved proposals (`.agents/rules/git.md`, section Authorization).

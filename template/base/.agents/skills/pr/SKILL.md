@@ -40,6 +40,7 @@ Breaking link formatting rules invalidates the PR description:
 
 # Style and Aesthetic Rules
 
-- **Language:** Strictly Brazilian Portuguese (`pt-BR`).
+- **Language:** Strictly Brazilian Portuguese (`pt-BR`), without em-dashes.
+- **No Co-Authorship:** NEVER include `Co-Authored-By` or AI-attribution lines.
 - **Visual Presentation:** Preserve template emojis, structured bullet points, and section dividers.
 - **Categorization:** Group changes logically (e.g., Architecture Improvements, Security/Error Handling, Typings/Backend).

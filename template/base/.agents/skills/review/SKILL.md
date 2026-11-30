@@ -25,6 +25,7 @@ Instructions in this file are in English solely for internal agent control. All 
    - **Security:** Injection vectors, unvalidated inputs, credential exposure, missing authorization.
    - **Performance & Scalability:** Unindexed queries, N+1 patterns, unmemoized expensive calculations.
    - **Architecture & Clean Code:** Single Responsibility Principle, guard clauses, domain naming in pt-BR, absence of abbreviations.
+   - **Database Schema (when applicable):** If the diff modifies database migrations or SQL models, apply the mandatory checklist in `.agents/rules/banco.md` (section 2.4): closed types instead of free text, enum symbols instead of bare strings, immutable history on mutable state, and type-bound conditional columns. Unjustified violations are findings.
    - **Test Coverage:** Missing test fixtures, unasserted branches.
 
 3. **Format Review Findings:**

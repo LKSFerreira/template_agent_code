@@ -6,8 +6,8 @@ Regras completas e procedimento: skill [`organize-plans`](../../.agents/skills/o
 
 ## Fila de implementação
 
-| Ordem | Plano | Status | Por que nesta posição |
-| --- | --- | --- | --- |
+| Ordem | Plano | Status | Dificuldade | Por que nesta posição |
+| --- | --- | --- | --- | --- |
 
 ## Implementados com pendências (aguardam aceite)
 
